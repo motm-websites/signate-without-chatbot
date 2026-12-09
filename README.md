@@ -67,7 +67,7 @@ Create `api/config.local.php` on the server by copying `api/config.local.example
 
 | Setting | Required | Default | Purpose |
 |---|---|---|---|
-| `mail_to` | Yes (confirm) | `products@tataelxsi.co.in` | Who receives form submissions |
+| `mail_to` | Yes (confirm) | `signate@tataelxsi.co.in` | Who receives form submissions |
 | `mail_from` | **Yes** | *(empty: forms refuse to send until set)* | Sender address. Must be on a domain your server is allowed to send for, e.g. `no-reply@your-domain.com` |
 | `mail_from_name` | No | `SignaTE Website` | Sender display name |
 | `mail_envelope_from` | Host-dependent | *(empty)* | Envelope sender passed to `mail()` as `-f`. Some hosts require it to equal `mail_from` |
@@ -110,7 +110,7 @@ What a visitor sees:
 | Sent | "Thank you, your enquiry has been sent…" |
 | Missing or invalid field | The problem field is highlighted with a short explanation |
 | Too many submissions | Asked to try again in a few minutes |
-| Mail not configured or refused | "Your message could not be sent right now. Please email us directly at products@tataelxsi.co.in." Details go to the PHP error log only |
+| Mail not configured or refused | "Your message could not be sent right now. Please email us directly at signate@tataelxsi.co.in." Details go to the PHP error log only |
 
 Spam protection: a hidden honeypot field, a minimum fill time of 2 seconds, a per-IP rate limit, a guard against identical resubmissions within 10 minutes, and a check that the post came from this website. Detected spam gets a normal-looking reply and no email is sent.
 
@@ -180,7 +180,7 @@ Copy the full report-only policy from the root `.htaccess` if you want it too. A
 
 - [ ] The domain, DNS access and an SSL certificate
 - [ ] PHP hosting with `mail()` enabled and configured (or a server-level mail relay)
-- [ ] `mail_to`: the inbox that receives enquiries (currently `products@tataelxsi.co.in`)
+- [ ] `mail_to`: the inbox that receives enquiries (currently `signate@tataelxsi.co.in`)
 - [ ] `mail_from`: a sender address on your domain, with SPF (and ideally DKIM) set up
 - [ ] Whether the site sits behind a proxy or CDN (then `trust_proxy`)
 - [ ] The home page `og:url` and `og:image` values (section 3)

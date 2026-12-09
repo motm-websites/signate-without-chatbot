@@ -14,7 +14,7 @@ if (!defined('SIGNATE_API')) { http_response_code(404); exit; }
 
 require_once __DIR__ . '/mail-helper.php';
 
-const SIGNATE_FALLBACK = 'Please email us directly at products@tataelxsi.co.in.';
+const SIGNATE_FALLBACK = 'Please email us directly at signate@tataelxsi.co.in.';
 
 /* ───────── responses and error handling ───────── */
 
