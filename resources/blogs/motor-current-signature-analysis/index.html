@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor Current Signature Analysis: Detect Electrical Motor Faults Early</title>
+<meta name="description" content="Discover how Motor Current Signature Analysis helps detect developing electric motor faults, improve predictive maintenance and reduce unexpected industrial downtime.">
+<meta property="og:title" content="Motor Current Signature Analysis: Detect Electrical Motor Faults Early">
+<meta property="og:description" content="Discover how Motor Current Signature Analysis helps detect developing electric motor faults, improve predictive maintenance and reduce unexpected industrial downtime.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://signate.io/resources/blogs/motor-current-signature-analysis/">
+<meta property="og:url" content="https://signate.io/resources/blogs/motor-current-signature-analysis/">
+<meta property="og:image" content="https://signate.io/assets/ct-clamp-installation.webp">
+<meta property="og:image:alt" content="Engineer fitting a current clamp around motor supply cables in a control panel beside a SignaTE monitoring device">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Motor Current Signature Analysis: Detect Electrical Motor Faults Early">
+<meta name="twitter:description" content="Discover how Motor Current Signature Analysis helps detect developing electric motor faults, improve predictive maintenance and reduce unexpected industrial downtime.">
+<meta name="twitter:image" content="https://signate.io/assets/ct-clamp-installation.webp">
+<meta name="theme-color" content="#dd5802">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23dd5802'/><rect x='8' y='10' width='16' height='3' rx='1.5' fill='white'/><rect x='8' y='15' width='11' height='3' rx='1.5' fill='white'/><rect x='8' y='20' width='14' height='3' rx='1.5' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Motor Current Signature Analysis: A Smarter Way to Detect Electrical Motor Faults","description":"Discover how Motor Current Signature Analysis helps detect developing electric motor faults, improve predictive maintenance and reduce unexpected industrial downtime.","image":"https://signate.io/assets/ct-clamp-installation.webp","mainEntityOfPage":"https://signate.io/resources/blogs/motor-current-signature-analysis/","author":{"@type":"Organization","name":"Tata Elxsi"},"publisher":{"@type":"Organization","name":"Tata Elxsi"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Motor Current Signature Analysis?","acceptedAnswer":{"@type":"Answer","text":"Motor Current Signature Analysis is a condition-monitoring technique that evaluates the electrical current drawn by an operating motor to identify abnormal frequency patterns associated with potential electrical and mechanical faults."}},{"@type":"Question","name":"What motor faults can MCSA detect?","acceptedAnswer":{"@type":"Answer","text":"MCSA can help investigate broken rotor bar faults, certain stator winding abnormalities, electrical imbalances, air-gap eccentricity and some mechanical abnormalities reflected in motor current signatures."}},{"@type":"Question","name":"How does Motor Current Signature Analysis work?","acceptedAnswer":{"@type":"Answer","text":"MCSA involves measuring motor current, recording electrical signals, analysing their frequency spectrum and identifying patterns associated with potential motor abnormalities."}},{"@type":"Question","name":"What is the difference between MCSA and vibration analysis?","acceptedAnswer":{"@type":"Answer","text":"MCSA analyses electrical current signals, while vibration analysis measures mechanical vibrations. Both techniques provide complementary information about motor condition."}},{"@type":"Question","name":"Is Motor Current Signature Analysis a non-invasive technique?","acceptedAnswer":{"@type":"Answer","text":"MCSA can often be performed without dismantling the motor. Depending on the monitoring system and installation, measurements may be collected using suitable current sensors while the motor is operating."}},{"@type":"Question","name":"Can MCSA detect broken rotor bars?","acceptedAnswer":{"@type":"Answer","text":"Yes. MCSA is particularly useful for investigating broken rotor bar faults in squirrel-cage induction motors through characteristic current-spectrum sidebands, subject to appropriate operating conditions and diagnostic interpretation."}},{"@type":"Question","name":"Why is MCSA important for predictive maintenance?","acceptedAnswer":{"@type":"Answer","text":"MCSA provides additional information about motor electrical behaviour, helping maintenance teams investigate potential abnormalities, prioritize inspections and make more informed maintenance decisions."}}]}]</script>
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    #nav.scrolled {
+      box-shadow: 0 2px 24px rgba(0,0,0,0.10);
+    }
+    #nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: calc(var(--container-max, 1240px) + 2 * var(--gutter, 2rem));
+      margin: 0 auto;
+      padding: 0 var(--gutter, 2rem);
+      height: 64px;
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brand-fg, #000000);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-logo [data-lpb-logo] {
+      display: block;
+    }
+    /* logo file has ~20% built-in padding, so 58px shows the mark at a readable size in the 64px bar */
+    #nav .nav-logo img {
+      height: 58px;
+      width: auto;
+      display: block;
+      margin-left: -0.6rem;
+    }
+    #nav .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex: 1;
+      justify-content: center;
+    }
+    #nav .nav-desktop > a,
+    #nav .nav-group-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem 0.85rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+      opacity: 0.75;
+    }
+    #nav .nav-desktop > a:hover,
+    #nav .nav-desktop > a.nav-active,
+    #nav .nav-group-toggle:hover,
+    #nav .nav-group-toggle.nav-active,
+    #nav .nav-group.open .nav-group-toggle {
+      color: var(--brand-accent, #dd5802);
+      opacity: 1;
+      background: rgba(221,88,2,0.07);
+    }
+    #nav .nav-group-toggle svg {
+      transition: transform 0.2s ease;
+    }
+    #nav .nav-group:hover .nav-group-toggle svg,
+    #nav .nav-group.open .nav-group-toggle svg {
+      transform: rotate(180deg);
+    }
+    #nav .nav-group {
+      position: relative;
+    }
+    #nav .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 250px;
+      padding: 0.5rem;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(1,31,66,0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    #nav .nav-group:hover .nav-dropdown,
+    #nav .nav-group.open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav .nav-dropdown a {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      padding: 0.6rem 0.75rem;
+      border-radius: 4px;
+      opacity: 0.8;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav .nav-dropdown a:hover,
+    #nav .nav-dropdown a.nav-active {
+      color: var(--brand-accent, #dd5802);
+      background: rgba(221,88,2,0.07);
+      opacity: 1;
+    }
+    #nav .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    #nav .nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-accent, #dd5802);
+      color: #ffffff;
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    #nav .nav-cta a:hover {
+      background: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+      transform: translateY(-1px);
+    }
+    #nav .nav-cta a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-cta a.nav-cta-secondary:hover {
+      background: var(--brand-accent-2, #011f42);
+      color: #ffffff;
+    }
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #000000);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav .nav-mobile-panel {
+      display: none;
+      flex-direction: column;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid rgba(0,0,0,0.08);
+      max-height: 0;
+      overflow: hidden;
+      overflow-y: auto;
+      transition: max-height 0.35s ease;
+    }
+    #nav.nav-open .nav-mobile-panel {
+      max-height: 85vh;
+    }
+    #nav .nav-m-group {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    #nav .nav-m-group summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem var(--gutter, 2rem);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-m-group summary::-webkit-details-marker { display: none; }
+    #nav .nav-m-group summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--brand-accent, #dd5802);
+    }
+    #nav .nav-m-group[open] summary::after { content: '\2212'; }
+    #nav .nav-m-group[open] summary { color: var(--brand-accent, #dd5802); }
+    #nav .nav-mobile-panel .nav-m-group a { padding-left: calc(var(--gutter, 2rem) + 0.75rem); }
+    #nav .nav-mobile-panel a {
+      display: block;
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      padding: 0.7rem var(--gutter, 2rem);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: color 0.2s ease, background 0.2s ease;
+      opacity: 0.8;
+    }
+    #nav .nav-mobile-panel a:hover,
+    #nav .nav-mobile-panel a.nav-active {
+      color: var(--brand-accent, #dd5802);
+      background: rgba(221,88,2,0.05);
+      opacity: 1;
+    }
+    #nav .nav-mobile-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.25rem var(--gutter, 2rem) 1.5rem;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a {
+      display: flex;
+      justify-content: center;
+      background: var(--brand-accent, #dd5802);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
+      border-radius: 4px;
+      opacity: 1;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+    }
+
+    @media (max-width: 1100px) {
+      #nav .nav-desktop {
+        display: none;
+      }
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+      #nav .nav-mobile-panel {
+        display: flex;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="SignaTE home">
+      <img src="/assets/signate-logo.png" alt="SignaTE logo">
+    </a>
+
+    <div class="nav-desktop" role="navigation" aria-label="Main navigation">
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-platform">Platform <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-platform">
+          <a href="/platform/">Platform Overview</a>
+          <a href="/platform/#how-it-works">How It Works</a>
+          <a href="/platform/#fault-detection">Fault Detection</a>
+          <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+          <a href="/platform/#pilot-programme">90-Day Pilot</a>
+          <a href="/platform/#who-its-for">Who It's For</a>
+          <a href="/platform/#standards">Standards &amp; References</a>
+          <a href="/#hardware">Hardware</a>
+          <a href="/#contact">Contact</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-industries">Industries <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-industries">
+          <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+          <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+          <a href="/industries/power-energy/">Power &amp; Energy</a>
+          <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+          <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+          <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+          <a href="/industries/">All Industries</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-roi">ROI Calculator <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-roi">
+          <a href="/roi-calculator/oil-gas/">Oil &amp; Gas ROI Calculator</a>
+          <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI Calculator</a>
+          <a href="/roi-calculator/power-energy/">Power &amp; Energy ROI Calculator</a>
+          <a href="/roi-calculator/chemicals/">Chemicals &amp; Petrochemicals ROI Calculator</a>
+          <a href="/roi-calculator/cement-mining/">Cement &amp; Mining ROI Calculator</a>
+          <a href="/roi-calculator/water-wastewater/">Water &amp; Wastewater ROI Calculator</a>
+          <a href="/roi-calculator/">All ROI Calculators</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-resources">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-resources">
+          <a href="/resources/blogs/">Blogs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-cta">
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
+      <a href="/#free-health-check">Book a Free Motor Health Check</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" role="navigation" aria-label="Mobile navigation">
+    <details class="nav-m-group">
+      <summary>Platform</summary>
+      <a href="/platform/">Platform Overview</a>
+      <a href="/platform/#how-it-works">How It Works</a>
+      <a href="/platform/#fault-detection">Fault Detection</a>
+      <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+      <a href="/platform/#pilot-programme">90-Day Pilot</a>
+      <a href="/platform/#who-its-for">Who It's For</a>
+      <a href="/platform/#standards">Standards &amp; References</a>
+          <a href="/#hardware">Hardware</a>
+      <a href="/#contact">Contact</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Industries</summary>
+      <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+      <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+      <a href="/industries/power-energy/">Power &amp; Energy</a>
+      <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+      <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+      <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+      <a href="/industries/">All Industries</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>ROI Calculator</summary>
+      <a href="/roi-calculator/oil-gas/">Oil &amp; Gas ROI Calculator</a>
+      <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI Calculator</a>
+      <a href="/roi-calculator/power-energy/">Power &amp; Energy ROI Calculator</a>
+      <a href="/roi-calculator/chemicals/">Chemicals &amp; Petrochemicals ROI Calculator</a>
+      <a href="/roi-calculator/cement-mining/">Cement &amp; Mining ROI Calculator</a>
+      <a href="/roi-calculator/water-wastewater/">Water &amp; Wastewater ROI Calculator</a>
+      <a href="/roi-calculator/">All ROI Calculators</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Resources</summary>
+      <a href="/resources/blogs/">Blogs</a>
+    </details>
+    <div class="nav-mobile-ctas">
+      <a href="/#free-health-check">Book a Free Motor Health Check</a>
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        if (!nav) return;
+        var hamburger = nav.querySelector('.nav-hamburger');
+        var panel = document.getElementById('nav-mobile-panel');
+        var groups = nav.querySelectorAll('.nav-group');
+
+        window.addEventListener('scroll', function () {
+          nav.classList.toggle('scrolled', window.scrollY > 10);
+        }, { passive: true });
+
+        if (hamburger && panel) {
+          hamburger.addEventListener('click', function () {
+            var isOpen = nav.classList.toggle('nav-open');
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+          panel.addEventListener('click', function (e) {
+            if (e.target && e.target.tagName === 'A') {
+              nav.classList.remove('nav-open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        // Desktop dropdowns: hover opens them via CSS; click and keyboard use the toggle button.
+        function closeGroups(except) {
+          groups.forEach(function (g) {
+            if (g === except) return;
+            g.classList.remove('open');
+            g.querySelector('.nav-group-toggle').setAttribute('aria-expanded', 'false');
+          });
+        }
+        groups.forEach(function (group) {
+          var toggle = group.querySelector('.nav-group-toggle');
+          toggle.addEventListener('click', function () {
+            var isOpen = group.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            closeGroups(group);
+          });
+          group.addEventListener('focusout', function (e) {
+            if (!group.contains(e.relatedTarget)) closeGroups();
+          });
+          group.querySelectorAll('.nav-dropdown a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              closeGroups();
+              link.blur();
+            });
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!nav.contains(e.target)) closeGroups();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            var openGroup = nav.querySelector('.nav-group.open');
+            closeGroups();
+            if (openGroup) openGroup.querySelector('.nav-group-toggle').focus();
+          }
+        });
+
+        // Highlight the link and the menu group for the page being viewed.
+        var path = location.pathname.replace(/index\.html$/, '');
+        nav.querySelectorAll('.nav-dropdown a, .nav-m-group a').forEach(function (a) {
+          var u = new URL(a.getAttribute('href'), location.href);
+          if (path !== '/' && u.pathname === path && !u.hash) a.classList.add('nav-active');
+        });
+        groups.forEach(function (g) {
+          var hit = Array.prototype.some.call(g.querySelectorAll('.nav-dropdown a'), function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            return u.pathname !== '/' && !u.hash && path.indexOf(u.pathname) === 0;
+          });
+          g.querySelector('.nav-group-toggle').classList.toggle('nav-active', hit);
+        });
+      } catch (err) {}
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<main id="main" tabindex="-1">
+  <section class="page-hero page-hero--plain" aria-label="Blog">
+    <div class="page-hero-content">
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/resources/">Resources</a><span aria-hidden="true">/</span><a href="/resources/blogs/">Blogs</a><span aria-hidden="true">/</span><span aria-current="page">Motor Current Signature Analysis: A Smarter Way to Detect Electrical Motor Faults</span></nav>
+          <span class="page-hero-kicker">Blog</span>
+          <h1>Motor Current Signature Analysis: A Smarter Way to Detect Electrical Motor Faults</h1>
+          <p class="hero-lede">Discover how Motor Current Signature Analysis helps detect developing electric motor faults, improve predictive maintenance and reduce unexpected industrial downtime.</p>
+          <div class="article-meta"><span class="tag">Blog</span><span>12 min read</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-panel">
+    <div class="container">
+      <div class="article-layout">
+        <article class="prose">
+          <div class="rounded-img rounded-img--portrait"><img src="/assets/ct-clamp-installation.webp" alt="Engineer fitting a current clamp around motor supply cables in a control panel beside a SignaTE monitoring device"></div>
+          
+<h2>Introduction</h2>
+<p>Electric motors are essential components of modern industrial operations. From pumps and compressors to conveyors, blowers and production machinery, they support critical manufacturing processes across industries.</p>
+<p>However, developing electrical and mechanical faults can gradually affect motor performance, increase maintenance requirements and lead to unexpected equipment failures.</p>
+<p>Traditional motor maintenance practices often rely on periodic inspections, vibration measurements and temperature monitoring. Although these methods provide valuable information, certain developing motor abnormalities may remain difficult to identify through conventional inspection techniques alone.</p>
+<p>This is where <strong>Motor Current Signature Analysis (MCSA)</strong> becomes valuable.</p>
+<p>Motor Current Signature Analysis is a condition-monitoring technique that evaluates the electrical current drawn by an operating motor to identify abnormal patterns associated with potential electrical and mechanical faults.</p>
+<p>By analysing motor current signatures, maintenance engineers can gain additional insight into motor operating conditions and investigate developing problems before they lead to serious equipment failures.</p>
+<p>In this article, we explore how Motor Current Signature Analysis works, which motor faults it can help detect, its industrial applications and how it supports predictive maintenance strategies.</p>
+<h2>1. What Is Motor Current Signature Analysis?</h2>
+<p>Motor Current Signature Analysis (MCSA) is a diagnostic technique used to assess the condition of electric motors by analysing their electrical current signals.</p>
+<p>An operating electric motor draws current from its electrical supply. This current contains information related to the motor's electrical characteristics, operating load and mechanical behaviour.</p>
+<p>When certain abnormalities develop within the motor or its driven equipment, they may produce changes or distinctive patterns in the current signal.</p>
+<p>MCSA uses signal-processing techniques, particularly frequency-domain analysis, to examine these patterns and identify potential fault-related characteristics.</p>
+<p>It can support the investigation of:</p>
+<ul>
+<li>Broken or cracked rotor bars.</li>
+<li>Certain stator winding abnormalities.</li>
+<li>Electrical supply imbalances.</li>
+<li>Air-gap eccentricity.</li>
+<li>Certain bearing-related abnormalities.</li>
+<li>Mechanical load-related variations.</li>
+</ul>
+<p>The diagnostic capability depends on motor design, operating conditions, measurement quality and the specific fault being investigated.</p>
+<p>Unlike a basic visual inspection, MCSA provides information derived from the motor's electrical operating behaviour.</p>
+<h2>2. How Does Motor Current Signature Analysis Work?</h2>
+<p>Motor Current Signature Analysis works by measuring and analysing the electrical current consumed by an operating motor.</p>
+<p>The process generally involves five stages.</p>
+<h3>Step 1: Current Signal Measurement</h3>
+<p>Current sensors or suitable measurement equipment are used to capture the electrical current supplied to the motor.</p>
+<p>Measurements are collected under appropriate operating conditions, considering factors such as motor load, operating speed and electrical supply characteristics.</p>
+<h3>Step 2: Signal Acquisition</h3>
+<p>The measured current signal is recorded and converted into digital data for analysis.</p>
+<p>Accurate measurement and suitable sampling are important for identifying meaningful frequency components.</p>
+<h3>Step 3: Frequency Spectrum Analysis</h3>
+<p>The collected current signal is analysed using techniques such as the Fast Fourier Transform (FFT).</p>
+<p>FFT converts a time-domain signal into a frequency-domain representation, making it easier to identify specific frequency components and abnormal patterns.</p>
+<h3>Step 4: Fault Signature Identification</h3>
+<p>The frequency spectrum is examined for patterns associated with potential motor abnormalities.</p>
+<p>For example, broken rotor bars in induction motors can produce characteristic sideband components around the supply frequency.</p>
+<p>Other abnormalities may produce different frequency-related patterns depending on motor construction and operating conditions.</p>
+<h3>Step 5: Diagnostic Interpretation</h3>
+<p>The identified patterns are evaluated alongside motor operating conditions, historical measurements and other diagnostic information.</p>
+<p>Maintenance engineers can then determine whether additional inspection, testing or corrective maintenance is required.</p>
+<p>This process helps convert electrical measurements into useful information for equipment condition assessment.</p>
+<h2>3. Common Motor Faults That Motor Current Signature Analysis Can Help Detect</h2>
+<p>One of the important applications of MCSA is investigating developing motor abnormalities that may not be immediately visible during routine inspections.</p>
+<p>Here are some common fault categories.</p>
+<h3>A. Broken Rotor Bar Faults</h3>
+<p>Rotor bars are important components of squirrel-cage induction motors.</p>
+<p>Mechanical stress, thermal stress and manufacturing defects can contribute to rotor bar damage.</p>
+<p>Broken or cracked rotor bars may affect motor performance and produce characteristic current-spectrum components.</p>
+<p>MCSA can help identify frequency patterns associated with broken rotor bar conditions.</p>
+<p><strong>Why early detection matters:</strong> If rotor abnormalities continue to develop, they may contribute to additional rotor damage, increased vibration and reduced motor reliability.</p>
+<h3>B. Stator Winding Faults</h3>
+<p>Stator windings generate the magnetic field required for motor operation.</p>
+<p>Insulation deterioration, overheating, electrical stress and contamination can contribute to winding-related problems.</p>
+<p>Certain stator winding abnormalities can affect current balance and other electrical characteristics.</p>
+<p><strong>Why early detection matters:</strong> Developing winding problems may progress into more serious insulation damage and potentially lead to motor failure.</p>
+<p>MCSA can provide supporting diagnostic information, although dedicated electrical testing may be required to confirm specific winding faults.</p>
+<h3>C. Electrical Imbalance</h3>
+<p>Electrical imbalance occurs when voltage or current conditions across the motor phases are unequal.</p>
+<p>Potential causes include:</p>
+<ul>
+<li>Unequal supply voltages.</li>
+<li>Loose electrical connections.</li>
+<li>Supply-system abnormalities.</li>
+<li>Uneven phase loading.</li>
+</ul>
+<p>Electrical imbalance can contribute to additional motor heating and reduced operating reliability.</p>
+<p><strong>Why early detection matters:</strong> Identifying electrical abnormalities helps maintenance teams investigate supply-related problems before they cause further stress on motor components.</p>
+<h3>D. Air-Gap Eccentricity</h3>
+<p>Air-gap eccentricity occurs when the gap between the motor stator and rotor is uneven.</p>
+<p>It may result from manufacturing tolerances, bearing deterioration, shaft deflection or mechanical misalignment.</p>
+<p>This condition can affect electromagnetic forces and motor operating behaviour.</p>
+<p><strong>Why early detection matters:</strong> Severe or progressive eccentricity can contribute to additional mechanical stress and potentially result in rotor-stator contact.</p>
+<p>MCSA can provide diagnostic indicators of certain eccentricity conditions.</p>
+<h3>E. Bearing-Related Abnormalities</h3>
+<p>Bearing deterioration is one of the common mechanical problems affecting industrial electric motors.</p>
+<p>Wear, contamination, lubrication problems and excessive loads can affect bearing condition.</p>
+<p>Some bearing-related mechanical vibrations can produce corresponding components in motor current signals.</p>
+<p><strong>Why early detection matters:</strong> Identifying abnormal operating patterns can help maintenance teams investigate bearing condition before serious mechanical damage occurs.</p>
+<p>However, vibration analysis is generally a more direct technique for many bearing fault investigations, so MCSA should be considered complementary rather than a universal replacement.</p>
+<h3>F. Mechanical Load Abnormalities</h3>
+<p>Motors are often connected to pumps, compressors, conveyors and other rotating equipment.</p>
+<p>Changes in driven-load conditions can influence motor current characteristics.</p>
+<p>For example, abnormal loading, mechanical resistance or certain driven-equipment problems may produce changes in current patterns.</p>
+<p><strong>Why early detection matters:</strong> Monitoring current behaviour can provide additional information about changing operating conditions and help identify equipment that requires further investigation.</p>
+<h2>4. Why Motor Current Signature Analysis Is Important for Predictive Maintenance</h2>
+<p>Predictive maintenance aims to identify developing equipment problems before they result in unexpected failures.</p>
+<p>Motor Current Signature Analysis supports this objective by providing information about motor electrical behaviour.</p>
+<p>Here are some important benefits.</p>
+<h3>1. Early Identification of Potential Motor Abnormalities</h3>
+<p>MCSA can help identify current-spectrum patterns associated with certain developing electrical and mechanical faults.</p>
+<p>This gives maintenance teams additional information for investigating equipment condition.</p>
+<h3>2. Reduced Dependence on Physical Inspections Alone</h3>
+<p>Visual inspections are useful for identifying external damage, contamination and visible overheating.</p>
+<p>However, internal motor abnormalities may not be visible during routine inspections.</p>
+<p>MCSA provides an additional diagnostic method based on electrical signal analysis.</p>
+<h3>3. Support for Condition-Based Maintenance</h3>
+<p>Rather than depending exclusively on fixed maintenance schedules, maintenance teams can use diagnostic information to prioritize inspections and corrective actions.</p>
+<h3>4. Better Maintenance Planning</h3>
+<p>Identifying potential abnormalities earlier can help maintenance teams plan inspections, arrange spare parts and schedule maintenance activities more effectively.</p>
+<h3>5. Improved Motor Reliability</h3>
+<p>When combined with appropriate maintenance practices and other diagnostic technologies, MCSA can contribute to a more comprehensive motor health monitoring programme.</p>
+<h2>5. Motor Current Signature Analysis vs Vibration Analysis</h2>
+<p>Both MCSA and vibration analysis are widely used in industrial condition monitoring.</p>
+<p>However, they evaluate different physical parameters and provide complementary diagnostic information.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Parameter</th><th>Motor Current Signature Analysis</th><th>Vibration Analysis</th></tr></thead>
+<tbody>
+<tr><td>Measurement</td><td>Electrical current</td><td>Mechanical vibration</td></tr>
+<tr><td>Primary Focus</td><td>Electrical and certain mechanical abnormalities</td><td>Mechanical condition</td></tr>
+<tr><td>Rotor Fault Investigation</td><td>Useful for characteristic rotor-related signatures</td><td>May identify associated mechanical effects</td></tr>
+<tr><td>Bearing Fault Investigation</td><td>Can provide indirect diagnostic indicators</td><td>Directly measures bearing-related vibration</td></tr>
+<tr><td>Monitoring Approach</td><td>Electrical signal analysis</td><td>Vibration signal analysis</td></tr>
+<tr><td>Main Advantage</td><td>Provides insight through motor electrical behaviour</td><td>Provides detailed mechanical condition information</td></tr></tbody></table></div>
+<p>For critical industrial motors, combining MCSA with vibration analysis can provide a more complete understanding of equipment condition.</p>
+<h2>6. Industries That Benefit From Motor Current Signature Analysis</h2>
+<p>Motor Current Signature Analysis can support condition-monitoring programmes across industries that depend on electric motors for continuous operations.</p>
+<h3>A. Steel Manufacturing</h3>
+<p>Steel plants operate critical motors in rolling mills, blast furnace blowers, conveyors and cooling systems.</p>
+<p>MCSA can help investigate motor abnormalities that may affect production reliability.</p>
+<h3>B. Oil &amp; Gas</h3>
+<p>Pumps, compressors and other motor-driven equipment are essential for oil and gas processing and transportation.</p>
+<p>Motor current analysis can provide additional insight into the condition of motors supporting these operations.</p>
+<h3>C. Cement Manufacturing</h3>
+<p>Cement plants use motors in crushers, ball mills, kiln drives, fans and material handling systems.</p>
+<p>Monitoring motor current patterns can support the investigation of abnormal motor operating conditions.</p>
+<h3>D. Chemical &amp; Petrochemical</h3>
+<p>Chemical processing facilities depend on pumps, agitators, compressors and other motor-driven machinery.</p>
+<p>MCSA can complement existing monitoring methods to support motor health assessment.</p>
+<h3>E. Power Generation</h3>
+<p>Power plants use motors in cooling water pumps, boiler feed systems, fans and auxiliary equipment.</p>
+<p>Motor current analysis can contribute to the condition-monitoring programme for critical motor-driven assets.</p>
+<h3>F. Water &amp; Wastewater Treatment</h3>
+<p>Water treatment plants use motors in pumping stations, aeration systems and filtration equipment.</p>
+<p>Motor current monitoring can provide additional information about changing motor operating conditions.</p>
+<h2>7. Limitations of Motor Current Signature Analysis</h2>
+<p>Although MCSA is a valuable diagnostic technique, it is important to understand its limitations.</p>
+<p>It should not be treated as a universal solution for identifying every type of motor fault.</p>
+<p>Some important considerations include:</p>
+<p><strong>1. Operating Load Variations</strong></p>
+<p>Changes in motor load can influence current-spectrum patterns and may complicate fault identification.</p>
+<p><strong>2. Low-Load Operating Conditions</strong></p>
+<p>Certain fault signatures may be difficult to identify when motors operate at very low loads.</p>
+<p><strong>3. Measurement Quality</strong></p>
+<p>Accurate current measurement, suitable sampling and proper signal processing are essential for reliable analysis.</p>
+<p><strong>4. Diagnostic Interpretation</strong></p>
+<p>Different faults may produce overlapping or similar spectral characteristics. Technical expertise is required to interpret results correctly.</p>
+<p><strong>5. Need for Complementary Diagnostic Techniques</strong></p>
+<p>Some faults require additional methods such as vibration analysis, insulation testing, thermography or specialized electrical testing.</p>
+<p>Therefore, MCSA should be integrated into a broader motor condition-monitoring strategy.</p>
+<h2>8. How to Implement Motor Current Signature Analysis in Industrial Plants</h2>
+<p>Industrial facilities can follow these practical steps to introduce MCSA into their maintenance programmes.</p>
+<h3>Step 1: Identify Critical Motors</h3>
+<p>Prioritize motors based on production importance, failure history, replacement costs and operational consequences.</p>
+<h3>Step 2: Establish Baseline Current Measurements</h3>
+<p>Record motor current under known operating conditions to establish reference information.</p>
+<h3>Step 3: Select Appropriate Monitoring Equipment</h3>
+<p>Use suitable current measurement devices and signal acquisition systems that meet the technical requirements of the application.</p>
+<h3>Step 4: Analyse Current Signatures</h3>
+<p>Evaluate current signals using appropriate frequency-domain analysis and diagnostic techniques.</p>
+<h3>Step 5: Compare Historical Trends</h3>
+<p>Compare current measurements with previous results to identify meaningful changes in motor behaviour.</p>
+<h3>Step 6: Investigate Abnormalities</h3>
+<p>Validate suspected fault patterns using operating information and complementary diagnostic techniques.</p>
+<h3>Step 7: Integrate Findings Into Maintenance Planning</h3>
+<p>Use diagnostic findings to prioritize inspections, corrective actions and maintenance schedules.</p>
+<p>This structured approach helps transform electrical measurements into actionable maintenance information.</p>
+<h2>9. How SignaTE Supports Intelligent Motor Health Monitoring</h2>
+<p>Modern industrial facilities need better visibility into motor operating conditions to identify developing abnormalities and improve equipment reliability.</p>
+<p>SignaTE focuses on intelligent motor health monitoring and Electrical Signature Analysis (ESA) to support industrial maintenance teams in understanding motor condition.</p>
+<p>By analysing electrical signals associated with motor operation, SignaTE helps investigate abnormalities that may indicate developing electrical or mechanical problems.</p>
+<p>This approach can support the monitoring of critical motor-driven applications such as:</p>
+<ul>
+<li>Industrial pumps.</li>
+<li>Compressors.</li>
+<li>Conveyor systems.</li>
+<li>Blowers and fans.</li>
+<li>Rolling mill drives.</li>
+<li>Process machinery.</li>
+</ul>
+<p>Through intelligent diagnostics and electrical signal analysis, SignaTE supports a more informed approach to motor maintenance and equipment reliability.</p>
+<p>For manufacturing plants and other process industries, integrating advanced motor monitoring into existing maintenance programmes can help improve fault visibility and support proactive maintenance decisions.</p>
+<p><strong>Want better visibility into the health of your critical industrial motors?</strong></p>
+<p>Discover how SignaTE can support your motor monitoring requirements.</p>
+<p class="article-cta"><a href="/?msg=I'd%20like%20to%20book%20a%20Free%20Motor%20Health%20Check.#contact" class="btn btn-primary">Book a Free Motor Health Check</a></p>
+<h2>Frequently Asked Questions (FAQs)</h2>
+<h3>1. What is Motor Current Signature Analysis?</h3>
+<p>Motor Current Signature Analysis is a condition-monitoring technique that evaluates the electrical current drawn by an operating motor to identify abnormal frequency patterns associated with potential electrical and mechanical faults.</p>
+<h3>2. What motor faults can MCSA detect?</h3>
+<p>MCSA can help investigate broken rotor bar faults, certain stator winding abnormalities, electrical imbalances, air-gap eccentricity and some mechanical abnormalities reflected in motor current signatures.</p>
+<h3>3. How does Motor Current Signature Analysis work?</h3>
+<p>MCSA involves measuring motor current, recording electrical signals, analysing their frequency spectrum and identifying patterns associated with potential motor abnormalities.</p>
+<h3>4. What is the difference between MCSA and vibration analysis?</h3>
+<p>MCSA analyses electrical current signals, while vibration analysis measures mechanical vibrations. Both techniques provide complementary information about motor condition.</p>
+<h3>5. Is Motor Current Signature Analysis a non-invasive technique?</h3>
+<p>MCSA can often be performed without dismantling the motor. Depending on the monitoring system and installation, measurements may be collected using suitable current sensors while the motor is operating.</p>
+<h3>6. Can MCSA detect broken rotor bars?</h3>
+<p>Yes. MCSA is particularly useful for investigating broken rotor bar faults in squirrel-cage induction motors through characteristic current-spectrum sidebands, subject to appropriate operating conditions and diagnostic interpretation.</p>
+<h3>7. Why is MCSA important for predictive maintenance?</h3>
+<p>MCSA provides additional information about motor electrical behaviour, helping maintenance teams investigate potential abnormalities, prioritize inspections and make more informed maintenance decisions.</p>
+<h2>Conclusion</h2>
+<p>Electric motor failures can affect production continuity, increase maintenance costs and reduce industrial equipment reliability.</p>
+<p>Traditional inspections and scheduled maintenance remain important, but they may not always provide sufficient visibility into developing internal motor abnormalities.</p>
+<p>Motor Current Signature Analysis offers a valuable diagnostic approach by evaluating electrical current patterns and identifying signatures associated with potential motor faults.</p>
+<p>When integrated with vibration analysis, thermography, electrical testing and other suitable condition-monitoring methods, MCSA can strengthen predictive maintenance programmes and support better motor health assessment.</p>
+<p>With intelligent motor health monitoring and Electrical Signature Analysis, SignaTE helps industrial facilities move towards a more proactive approach to motor reliability.</p>
+<p><strong>Detect developing abnormalities. Improve motor health visibility. Make smarter maintenance decisions with SignaTE.</strong></p>
+<p class="article-cta"><a href="/?msg=I'd%20like%20to%20book%20a%20Free%20Motor%20Health%20Check.#contact" class="btn btn-primary">Book a Free Motor Health Check</a></p>
+        </article>
+        <aside>
+          <div class="aside-card">
+            <h3>See it on your own motors</h3>
+            <p>Find out what your most critical motors are telling you, with no motor shutdown and no cost.</p>
+            <a href="/?msg=I'd%20like%20to%20book%20a%20Free%20Motor%20Health%20Check.#contact" class="btn btn-primary">Book a Free Motor Health Check</a>
+            <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="btn btn-secondary">Book a Demo</a>
+            <p class="aside-more"><a class="link-arrow" href="/roi-calculator/">Estimate your downtime cost by industry</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Related Resources</span>
+        <h2 class="section-heading">Keep Reading</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="res-grid reveal-stagger">
+        <a class="res-card" href="/resources/blogs/traditional-motor-maintenance-methods/" data-type="blog" data-industries="steel-metals oil-gas chemicals power-energy cement-mining water-wastewater">
+          <div class="res-card-img"><img src="/assets/fault-detection-esa.webp" alt="Industrial electric motor with its rotor, bearing and stator winding highlighted, each with a signal trace, above a motor health score of 75 and a declining health trend" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag">Blog</span>
+            <h3>Why Traditional Motor Maintenance Methods Often Fail to Detect Developing Faults</h3>
+            <p>Discover why traditional motor maintenance methods often miss early-stage faults and how predictive monitoring helps improve motor reliability and reduce downtime.</p>
+            <div class="res-meta"><span>9 min read</span><span class="link-arrow">Read More</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/resources/blogs/prevent-critical-motor-failures-steel-plants/" data-type="blog" data-industries="steel-metals">
+          <div class="res-card-img"><img src="/assets/industry-steel-plant.webp" alt="Electric motors driving a steel rolling mill line, with a hot steel slab on the roller table" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag">Blog</span>
+            <h3>How to Prevent Critical Motor Failures in Steel Manufacturing Plants</h3>
+            <p>Learn how to prevent critical motor failures in steel manufacturing plants through predictive maintenance, Electrical Signature Analysis and continuous motor health monitoring.</p>
+            <div class="res-meta"><span>11 min read</span><span class="link-arrow">Read More</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="get-started">
+    <div class="container reveal">
+      <h2>Know the Health of Your Critical Motors Before They Fail.</h2>
+      <p>Book a Free Motor Health Check or see the platform in a live demo.</p>
+      <div class="section-cta-row">
+        <a href="/?msg=I'd%20like%20to%20book%20a%20Free%20Motor%20Health%20Check.#contact" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>
+        <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="btn btn-outline-white btn-lg">Book a Demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/js/site.js" defer></script>
+
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      position: relative;
+      background: #ffffff;
+      color: var(--text-secondary, #4a5568);
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      padding: clamp(3.5rem, 2.5rem + 3vw, 4.5rem) var(--gutter, 2rem) var(--space-4, 2rem);
+      border-top: 1px solid rgba(1,31,66,0.08);
+    }
+    /* brand accent line across the top of the footer */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #dd5802) 0%, var(--brand-accent, #dd5802) 30%, var(--brand-accent-2, #011f42) 100%);
+    }
+    #footer .footer-inner {
+      max-width: var(--container-max, 1240px);
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(1,31,66,0.1);
+    }
+    #footer .footer-logo {
+      display: inline-block;
+      margin: -0.5rem 0 0.75rem -0.6rem;
+    }
+    #footer .footer-logo img {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+    #footer .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #4a5568);
+      margin: 0;
+      max-width: 300px;
+    }
+    #footer .footer-brand .footer-contact-block {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(1,31,66,0.08);
+      max-width: 300px;
+    }
+    #footer .footer-brand .footer-contact-block a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-brand .footer-contact-block a svg {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgba(221,88,2,0.1);
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-brand .footer-contact-block a:hover {
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-col h4 {
+      font-family: var(--font-display, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #011f42);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      position: relative;
+    }
+    #footer .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      height: 2px;
+      background: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    #footer .footer-col ul li a {
+      font-size: 0.875rem;
+      color: var(--text-secondary, #4a5568);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    #footer .footer-col ul li a:hover {
+      color: var(--brand-accent, #dd5802);
+      padding-left: 4px;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.75rem;
+    }
+    #footer .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--text-muted, #718096);
+      margin: 0;
+      line-height: 1.6;
+    }
+    #footer .footer-bottom .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+    #footer .footer-bottom .footer-legal a,
+    #footer .footer-bottom .footer-legal button {
+      font: inherit;
+      font-size: 0.8rem;
+      color: var(--text-secondary, #4a5568);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    #footer .footer-bottom .footer-legal a:hover,
+    #footer .footer-bottom .footer-legal button:hover {
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-bottom .footer-legal span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
+    }
+
+    @media (max-width: 1100px) and (min-width: 901px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 900px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 2rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 540px) {
+      #footer .footer-bottom .footer-legal {
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+      }
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="SignaTE home">
+          <img src="/assets/signate-logo.png" alt="SignaTE logo" loading="lazy">
+        </a>
+        <p>AI-powered signal intelligence for industrial machines. Detect faults before failure. Cut downtime. Extend asset life.</p>
+        <div class="footer-contact-block">
+          <a href="mailto:products@tataelxsi.co.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>products@tataelxsi.co.in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/platform/">Overview</a></li>
+          <li><a href="/platform/#how-it-works">How It Works</a></li>
+          <li><a href="/platform/#fault-detection">Fault Detection</a></li>
+          <li><a href="/platform/#platform-capabilities">Capabilities</a></li>
+          <li><a href="/platform/#why-signate">Why SignaTE</a></li>
+          <li><a href="/platform/#problem">The Problem</a></li>
+          <li><a href="/platform/#who-its-for">Who It's For</a></li>
+          <li><a href="/platform/#standards">Standards &amp; References</a></li>
+          <li><a href="/#hardware">Hardware</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="/industries/oil-gas/">Oil &amp; Gas</a></li>
+          <li><a href="/industries/steel-metals/">Steel &amp; Metals</a></li>
+          <li><a href="/industries/power-energy/">Power &amp; Energy</a></li>
+          <li><a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a></li>
+          <li><a href="/industries/cement-mining/">Cement &amp; Mining</a></li>
+          <li><a href="/industries/water-wastewater/">Water &amp; Wastewater</a></li>
+          <li><a href="/industries/">All Industries</a></li>
+          <li><a href="/roi-calculator/">ROI Calculators</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/resources/blogs/">Blogs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="/#free-health-check">Book a Free Motor Health Check</a></li>
+          <li><a href="/platform/#pilot-programme">90-Day Pilot</a></li>
+          <li><a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact">Request a Demo</a></li>
+          <li><a href="/#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 SignaTE. All rights reserved. A product of Tata Elxsi Limited.</p>
+      <div class="footer-legal">
+        <a href="/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="/assets/pdfs/Tata-Elxsi-Cookie-Policy.pdf" target="_blank" rel="noopener noreferrer">Cookie Policy</a>
+        <button type="button" data-cookie-settings>Cookie Settings</button>
+        <span>Products &amp; Engineering, Tata Elxsi</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>
