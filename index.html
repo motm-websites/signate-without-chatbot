@@ -972,7 +972,7 @@
       <div class="contact-layout">
         <div class="contact-info reveal">
           <h3>Talk to the SignaTE Team</h3>
-          <p>To book a Free Motor Health Check, request a demo, enquire about the 90-Day Pilot Programme or ask a technical question about the SignaTE platform, contact the team directly or use the form.</p>
+          <p>To book a Free Motor Health Check, request a demo, enquire about the 90-Day Pilot Programme or ask a technical question about the SignaTE platform, contact the team directly by email.</p>
           <p>SignaTE is a product of Tata Elxsi.</p>
           <div class="contact-detail">
             <div class="contact-detail-icon">
@@ -985,7 +985,16 @@
           </div>
         </div>
         <div class="contact-form-panel reveal">
-          <form id="contact-form-home" data-form="contact" novalidate>
+          <!-- TEMPORARY: the enquiry form below is hidden while the PHP form handler is unavailable.
+               To reactivate: delete this email CTA block, remove the "hidden" attribute from the form,
+               and restore the two form <script> tags near the end of this page. -->
+          <div class="contact-email-cta">
+            <h3 style="margin-bottom: 0.75rem;">Email the SignaTE Team</h3>
+            <p style="margin-bottom: 1.5rem;">Tell us about your motors, your site and what you'd like to explore. Our team will reply by email.</p>
+            <a href="mailto:signate@tataelxsi.co.in" class="btn btn-primary btn-lg" style="width: 100%;">Email Us</a>
+            <p class="form-privacy">Opens your email application with our address filled in. See our <a href="/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+          </div>
+          <form id="contact-form-home" data-form="contact" novalidate hidden>
             <input type="hidden" name="enquiry_type" value="general">
             <div class="hp-field" aria-hidden="true"><label for="cf-website">Leave this field empty</label><input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
             <div class="form-row">
@@ -1024,8 +1033,10 @@
 </main>
 
 <script src="/assets/js/site.js" defer></script>
+<!-- TEMPORARY: homepage form scripts disabled while the PHP form handler is unavailable (no calls to /api/).
 <script src="/assets/js/forms/form-validation.js" defer></script>
 <script src="/assets/js/forms/contact-form.js" defer></script>
+-->
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
   <style>
