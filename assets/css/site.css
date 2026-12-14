@@ -2185,3 +2185,29 @@ a.ind-card:hover .icon { background: var(--brand-accent); color: #fff; }
   .compare-table td::before { left: 1rem; top: 1.95rem; }
   .compare-table td:last-child { border-left: none; border-top: 1px solid rgba(221,88,2,0.25); }
 }
+
+/* ═══════════════════════════════════════════════════
+   PROMO POP-UP (Dahej Industrial Expo). Built by site.js; delete both blocks once the event is over.
+═══════════════════════════════════════════════════ */
+.promo-modal {
+  position: fixed; inset: 0; z-index: 1300; display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: rgba(1,31,66,0.75); animation: promoFade 0.25s var(--ease-out) both;
+}
+.promo-modal[hidden] { display: none; }
+.promo-dialog { position: relative; line-height: 0; }
+/* sized from the viewport and the image's 2500 × 3313 ratio, so it is never cropped and never scrolls sideways */
+.promo-dialog img {
+  display: block; height: auto; max-width: none; border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgba(0,0,0,0.35); background: #fff;
+  width: min(760px, calc(100vw - 2rem), calc((100vh - 2rem) * 0.7546));
+  width: min(760px, calc(100vw - 2rem), calc((100dvh - 2rem) * 0.7546));
+}
+.promo-close {
+  position: absolute; top: -0.75rem; right: -0.75rem; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  font: inherit; font-size: 1.75rem; line-height: 1; color: #fff; background: var(--brand-accent-2);
+  border: 2px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.3); transition: background 0.2s var(--ease-out);
+}
+.promo-close:hover { background: var(--brand-accent); }
+.promo-close:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+@keyframes promoFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .promo-modal { animation: none; } }

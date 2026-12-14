@@ -139,6 +139,59 @@
     });
   } catch (e) {}
 
+  /* Promo pop-up (Dahej Industrial Expo). Opens 2 seconds after the page has loaded, once per browser
+     session. The image is only downloaded after the page itself has finished loading, and the pop-up
+     waits until it is ready, so it never opens empty. Delete this block and the PROMO POP-UP CSS once
+     the event is over. */
+  var PROMO_KEY = 'signate-promo-dahej-2026', PROMO_DELAY = 2000;
+  var PROMO_SRC = '/assets/3-SignaTE-Dahej-Expo-emailer.webp';
+  var PROMO_ALT = 'Meet SignaTE, a Tata Elxsi product, at the 6th Dahej Industrial Expo 2026: 16 to 18 December 2026, ' +
+    'Atali Ground, Dahej GIDC, Gujarat, Hall AA, Booth AA29A. Experience AI-powered electromechanical asset health monitoring ' +
+    'for pumps, motors, generators and transformers. Email signate@tataelxsi.co.in or visit the stall to book a free consultation.';
+  function promoSeen() { try { return sessionStorage.getItem(PROMO_KEY) === '1'; } catch (e) { return true; } }
+  function showPromo() {
+    if (promoSeen()) return;
+    try { sessionStorage.setItem(PROMO_KEY, '1'); } catch (e) { return; }
+    var lastFocus = document.activeElement;
+    var overflow = document.documentElement.style.overflow;
+    var modal = document.createElement('div');
+    modal.className = 'promo-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'SignaTE at Dahej Industrial Expo 2026');
+    modal.innerHTML = '<div class="promo-dialog"><img width="2500" height="3313" decoding="async" alt=""><button type="button" class="promo-close" aria-label="Close">&times;</button></div>';
+    var img = modal.querySelector('img');
+    img.src = PROMO_SRC;
+    img.alt = PROMO_ALT;
+    var closeBtn = modal.querySelector('.promo-close');
+    function close() {
+      modal.parentNode && modal.parentNode.removeChild(modal);
+      document.documentElement.style.overflow = overflow;
+      document.removeEventListener('keydown', onKey);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); }
+      else if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); } // the close button is the only control
+    }
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); }); // backdrop, not the image
+    document.addEventListener('keydown', onKey);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.appendChild(modal);
+    closeBtn.focus();
+  }
+  function schedulePromo() {
+    if (promoSeen()) return;
+    var start = Date.now();
+    var pre = new Image();
+    function ready() { setTimeout(showPromo, Math.max(0, PROMO_DELAY - (Date.now() - start))); }
+    pre.onload = ready;  // shown only once the image is ready; if it fails to load, nothing is shown
+    pre.src = PROMO_SRC;
+  }
+  if (document.readyState === 'complete') schedulePromo();
+  else window.addEventListener('load', schedulePromo);
+
   /* Resource filters: [data-res-filter] with type buttons and an industry select, filtering .res-card */
   document.querySelectorAll('[data-res-filter]').forEach(function (bar) {
     var grid = document.getElementById(bar.getAttribute('data-res-filter'));
