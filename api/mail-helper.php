@@ -30,8 +30,12 @@ function signate_encode_header(string $value): string
 function signate_address(string $email, string $name = ''): string
 {
     $email = signate_header_safe($email);
-    $name = signate_header_safe(str_replace(['"', '<', '>'], '', $name));
-    return $name === '' ? $email : signate_encode_header($name) . ' <' . $email . '>';
+    $name = signate_header_safe(str_replace(['"', '<', '>', '\\'], '', $name));
+    if ($name === '') { return $email; }
+    // a name with commas, colons etc. ("Sharma, Raj") must be quoted, or mail programs read it as several addresses
+    $display = preg_match('/[^\x20-\x7E]/', $name) ? signate_encode_header($name)
+        : (preg_match('/[^A-Za-z0-9 !#$%&\'*+\/=?^_`{|}~.-]/', $name) ? '"' . $name . '"' : $name);
+    return $display . ' <' . $email . '>';
 }
 
 /**
