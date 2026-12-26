@@ -985,7 +985,10 @@
           </div>
         </div>
         <div class="contact-form-panel reveal">
-          <form id="contact-form-home" data-form="contact" action="/api/contact-handler.php" method="post" novalidate>
+          <!-- TEMPORARY: this form opens the visitor's email application instead of posting to PHP.
+               To restore PHP: set action="/api/contact-handler.php", remove enctype, and replace the
+               contact-form-mailto.js script below with form-validation.js then contact-form.js (both in /assets/js/forms/, defer). -->
+          <form id="contact-form-home" data-form="contact" action="mailto:signate@tataelxsi.co.in" method="post" enctype="text/plain" novalidate>
             <input type="hidden" name="enquiry_type" value="general">
             <div class="hp-field" aria-hidden="true"><label for="cf-website">Leave this field empty</label><input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
             <div class="form-row">
@@ -1013,7 +1016,7 @@
               <textarea id="cf-message" name="message" placeholder="Tell us about your motors, your site and what you'd like to explore..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Send Enquiry</button>
-            <p class="form-privacy">Your details are sent to the SignaTE team so they can respond to your enquiry. See our <a href="/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+            <p class="form-privacy">Your email application will open with your enquiry details. Please review and send the email to the SignaTE team. See our <a href="/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
             <div class="form-status" id="cf-status-home" role="alert" aria-live="polite"></div>
           </form>
         </div>
@@ -1024,8 +1027,7 @@
 </main>
 
 <script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/forms/form-validation.js" defer></script>
-<script src="/assets/js/forms/contact-form.js" defer></script>
+<script src="/assets/js/forms/contact-form-mailto.js" defer></script>
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
   <style>

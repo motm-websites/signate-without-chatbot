@@ -3,7 +3,7 @@
 This package is the complete SignaTE website (A Tata Elxsi Product). It is a conventional static website:
 
 - **HTML** pages, **CSS** and plain **JavaScript**, served as normal files. There is no build step, no database, no Node.js and nothing to install.
-- **PHP** is used only to receive the website's forms and email them to your team (`api/` folder).
+- **PHP** is used only to receive the website's forms and email them to your team (`api/` folder). **The home page form is temporarily not using it**: see "Current status" in section 4.
 
 The site does not depend on any server or service run by the development team.
 
@@ -50,6 +50,29 @@ The blog pages and the resources listings tell search engines their address is `
 The home page has two sharing tags to fill in, marked `DEPLOY STEP` near the top of `index.html`: `og:url` (your home page address) and `og:image` (the full address of a 1200 × 630 image).
 
 ## 4. Configure email delivery
+
+### Current status: the home page form uses `mailto:`, not PHP
+
+For now, the home page contact form does not post to PHP. When a visitor submits it, the browser checks the fields, then opens the visitor's own email application with a message to `signate@tataelxsi.co.in`, subject `SignaTE Website Enquiry`, containing their name, email, phone, company and message. **Nothing reaches the team until the visitor sends that email**, and the website keeps no copy.
+
+- The script is `assets/js/forms/contact-form-mailto.js`. The recipient and subject are set at the top of that file; `mail_to` and the other PHP settings below do not affect it.
+- To test it, submit the form on a computer with an email application set up, and check the recipient, subject and details in the draft. If nothing opens, the form shows the address to write to.
+- All PHP files in `api/` and the original form scripts are kept unchanged, so PHP sending can be switched back on.
+
+**To switch back to PHP**, edit `index.html`:
+
+1. On `<form id="contact-form-home">`, set `action="/api/contact-handler.php"` and remove `enctype="text/plain"`.
+2. Replace the `contact-form-mailto.js` script tag with these two, in this order:
+   ```html
+   <script src="/assets/js/forms/form-validation.js" defer></script>
+   <script src="/assets/js/forms/contact-form.js" defer></script>
+   ```
+3. Update the note under the submit button, which describes the `mailto:` behaviour.
+4. Complete the PHP settings below and test as described in section 5.
+
+The rest of this section, and section 5, describe the PHP forms and apply to the home page form once it is switched back.
+
+### PHP form handlers
 
 Each form posts to a PHP handler in `api/`, which checks the data and sends one plain-text email with PHP `mail()`:
 
