@@ -58,18 +58,18 @@ The home page contact form posts to `api/contact-handler.php`, which emails the 
 **Recipients**
 
 - **Official:** `signate@tataelxsi.co.in` (`mail_to` in `api/config.php`).
-- **Temporary testing recipient:** `mail_to_testing`, **off by default** (empty in `api/config.php`). During email-delivery testing it is turned on only on the production server, with `mail_to_testing` in `api/config.local.php` or the `SIGNATE_MAIL_TO_TESTING` environment variable. Never put the testing address in a tracked file.
+- **Temporary testing recipient:** `mail_to_testing`, **off by default** (empty in `api/config.php`). During email-delivery testing turn it on with `mail_to_testing` in `api/config.local.php` (committed, so the address is visible in the repository) or the `SIGNATE_MAIL_TO_TESTING` environment variable on the server.
 
-While the testing recipient is on, each enquiry is one email addressed to both, so each can see the other's address. After delivery to both inboxes is confirmed, remove the testing address from the server. No code change is needed. Then send one more enquiry with a different message and check that only the official inbox receives it.
+While the testing recipient is on, each enquiry is one email addressed to both, so each can see the other's address. After delivery to both inboxes is confirmed, remove the testing address from wherever you set it. Then send one more enquiry with a different message and check that only the official inbox receives it.
 
 **Sender (required)**
 
-Set both on the server. The form refuses to send without `mail_from`; without `mail_envelope_from`, emails may be rejected or marked as spam:
+Set both. The form refuses to send without `mail_from`; without `mail_envelope_from`, emails may be rejected or marked as spam:
 
 - `mail_from`: the address enquiries are sent from. It must be on a domain the server is allowed to send for, according to the domain's SPF record.
 - `mail_envelope_from`: normally the same address. SPF is checked against it.
 
-Keep the real values in `api/config.local.php` or environment variables on the server, not in this repository. `config.local.php` is listed in `.gitignore`. Make sure deployments don't delete it.
+Keep the real values in `api/config.local.php`, which is committed to this repository, or in environment variables on the server. Never put a password, key or token in `config.local.php`.
 
 **To go back to the `mailto:` form** (opens the visitor's own email application), edit `index.html`: replace the `form-validation.js` and `contact-form.js` script tags with `<script src="/assets/js/forms/contact-form-mailto.js" defer></script>`, set the form's `action="mailto:signate@tataelxsi.co.in"` and `enctype="text/plain"`, and update the note under the submit button.
 
@@ -87,12 +87,12 @@ The Book a Demo, Health Check, Pilot and ROI buttons open the home page contact 
 
 ### Settings
 
-Create `api/config.local.php` on the server by copying `api/config.local.example.php`, then edit the values:
+Edit the values in `api/config.local.php` (`api/config.local.example.php` shows the available settings), then commit the change:
 
 | Setting | Required | Default | Purpose |
 |---|---|---|---|
 | `mail_to` | Yes (confirm) | `signate@tataelxsi.co.in` | Who receives form submissions |
-| `mail_to_testing` | No (temporary) | *(empty: off)* | Second address that also receives home page enquiries during testing. Set it on the server only |
+| `mail_to_testing` | No (temporary) | *(empty: off)* | Second address that also receives home page enquiries during testing |
 | `mail_from` | **Yes** | *(empty: forms refuse to send until set)* | Sender address. Must be on a domain your server is allowed to send for, e.g. `no-reply@your-domain.com` |
 | `mail_from_name` | No | `SignaTE Website` | Sender display name |
 | `mail_envelope_from` | Host-dependent | *(empty)* | Envelope sender passed to `mail()` as `-f`. SPF is checked against it, so on a self-managed server set it to the same address as `mail_from` |
@@ -103,7 +103,7 @@ Create `api/config.local.php` on the server by copying `api/config.local.example
 
 Instead of `config.local.php`, the same settings can be set as environment variables in the hosting control panel, Apache `SetEnv` or PHP-FPM `env[...]`: `SIGNATE_MAIL_TO`, `SIGNATE_MAIL_TO_TESTING`, `SIGNATE_MAIL_FROM`, `SIGNATE_MAIL_FROM_NAME`, `SIGNATE_MAIL_ENVELOPE_FROM`, `SIGNATE_STORAGE_DIR`, `SIGNATE_TRUST_PROXY`, `SIGNATE_ALLOWED_ORIGINS`, `SIGNATE_RATE_LIMIT_MAX`, `SIGNATE_RATE_LIMIT_WINDOW`. `config.local.php` wins if both are set.
 
-`config.local.php` is blocked from web access by `api/.htaccess` and by a check inside the file. Keep it on the server only and never publish it.
+`config.local.php` is blocked from web access by `api/.htaccess` and by a check inside the file. It is committed to this repository, so it must never hold a password, key or token.
 
 ### Mail server and credentials
 

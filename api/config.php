@@ -5,8 +5,8 @@
  * Every value can be set three ways (later wins):
  *   1. the defaults below,
  *   2. environment variables (SIGNATE_MAIL_TO, SIGNATE_MAIL_FROM, ...),
- *   3. api/config.local.php, which returns an array of overrides. That file is git-ignored,
- *      so hosting-specific values never end up in the repository. Start from
+ *   3. api/config.local.php, which returns an array of overrides. That file is committed,
+ *      so it must never hold a password, key or token. See
  *      api/config.local.example.php; README.md explains each setting.
  *
  * This file is not a web endpoint: it returns 404 if requested directly.
@@ -24,7 +24,7 @@ $config = [
     'mail_to'            => $signateEnv('SIGNATE_MAIL_TO', 'signate@tataelxsi.co.in'),
 
     // TEMPORARY TESTING RECIPIENT: when set, also receives every homepage enquiry, alongside mail_to.
-    // Empty = off. Set it on the server only (config.local.php or SIGNATE_MAIL_TO_TESTING), never here.
+    // Empty = off. Set it in config.local.php or SIGNATE_MAIL_TO_TESTING, not here.
     'mail_to_testing'    => $signateEnv('SIGNATE_MAIL_TO_TESTING', ''),
 
     // Sender address. MUST be an address on a domain the hosting server is allowed to send for,

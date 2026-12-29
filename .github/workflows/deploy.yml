@@ -23,7 +23,7 @@ jobs:
 
       - name: No private files
         run: |
-          if git ls-files | grep -E '(^|/)(\.env|config\.local\.php)$|\.(pem|key)$'; then
+          if git ls-files | grep -E '(^|/)\.env$|\.(pem|key)$'; then
             echo "::error::A private file is in the repo"; exit 1
           fi
 
