@@ -5,8 +5,8 @@
  * Every value can be set three ways (later wins):
  *   1. the defaults below,
  *   2. environment variables (SIGNATE_MAIL_TO, SIGNATE_MAIL_FROM, ...),
- *   3. api/config.local.php, which returns an array of overrides. That file is committed,
- *      so it must never hold a password, key or token. See
+ *   3. api/config.local.php, which returns an array of overrides. That file is git-ignored,
+ *      so hosting-specific values never end up in the repository. Start from
  *      api/config.local.example.php; README.md explains each setting.
  *
  * This file is not a web endpoint: it returns 404 if requested directly.
@@ -24,17 +24,16 @@ $config = [
     'mail_to'            => $signateEnv('SIGNATE_MAIL_TO', 'signate@tataelxsi.co.in'),
 
     // TEMPORARY TESTING RECIPIENT: when set, also receives every homepage enquiry, alongside mail_to.
-    // Empty = off. Set it in config.local.php or SIGNATE_MAIL_TO_TESTING, not here.
+    // Empty = off. Set it on the server only (config.local.php or SIGNATE_MAIL_TO_TESTING), never here.
     'mail_to_testing'    => $signateEnv('SIGNATE_MAIL_TO_TESTING', ''),
 
     // Sender address. MUST be an address on a domain the hosting server is allowed to send for,
-    // otherwise most mail servers reject or spam the message. Left empty on purpose: the
-    // handlers refuse to send until it is configured for the client's hosting.
-    'mail_from'          => $signateEnv('SIGNATE_MAIL_FROM', ''),
+    // otherwise most mail servers reject or spam the message. The handlers refuse to send without it.
+    'mail_from'          => $signateEnv('SIGNATE_MAIL_FROM', 'no-reply@signate.io'),
     'mail_from_name'     => $signateEnv('SIGNATE_MAIL_FROM_NAME', 'SignaTE Website'),
 
-    // Optional envelope sender (passed to mail() as -f). Some hosts require it to match mail_from.
-    'mail_envelope_from' => $signateEnv('SIGNATE_MAIL_ENVELOPE_FROM', ''),
+    // Envelope sender (passed to mail() as -f). SPF is checked against it; keep it equal to mail_from.
+    'mail_envelope_from' => $signateEnv('SIGNATE_MAIL_ENVELOPE_FROM', 'no-reply@signate.io'),
 
     // 'mail' = PHP mail() (default; the hosting provider must support and configure it).
     // 'log' = write the email to mail_log_file instead of sending, for testing only.

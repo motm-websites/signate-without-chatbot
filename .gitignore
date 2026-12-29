@@ -1,4 +1,5 @@
 # Local application configuration
+/api/config.local.php
 
 # Environment files
 .env

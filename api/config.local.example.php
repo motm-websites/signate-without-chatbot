@@ -2,9 +2,9 @@
 /**
  * Example server settings for the SignaTE website forms.
  *
- * 1. Copy this file to api/config.local.php.
+ * 1. Copy this file to api/config.local.php on the web server.
  * 2. Replace the example addresses with your own.
- * 3. config.local.php is committed to the repository, so never put a password, key or token in it.
+ * 3. Keep config.local.php on the server only. Never publish it or commit it to version control.
  *
  * Anything left out keeps the default from api/config.php. The same settings can be given as
  * environment variables instead (SIGNATE_MAIL_TO, SIGNATE_MAIL_FROM, ...); see README.md.
