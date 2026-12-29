@@ -16,13 +16,17 @@ return [
     // Who receives every form submission.
     'mail_to'            => 'enquiries@example.com',
 
+    // TEMPORARY TESTING: second address that also receives homepage enquiries. '' turns it off.
+    // Left out, the default in api/config.php applies.
+    // 'mail_to_testing' => '',
+
     // Sender address. Must be an address on a domain this server is allowed to send for
     // (check the domain's SPF record), otherwise messages are rejected or marked as spam.
     'mail_from'          => 'no-reply@example.com',
     'mail_from_name'     => 'SignaTE Website',
 
-    // Envelope sender passed to mail() as -f. Leave empty unless your host requires it;
-    // some hosts require it to equal mail_from.
+    // Envelope sender passed to mail() as -f. SPF is checked against this address, so on a server
+    // you manage yourself set it to the same address as mail_from. Some hosts don't allow it.
     'mail_envelope_from' => '',
 
     // Writable folder for rate-limit and duplicate markers, ideally outside the web root.

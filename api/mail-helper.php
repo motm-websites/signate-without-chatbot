@@ -62,7 +62,7 @@ function signate_format_email(string $heading, array $fields): string
 }
 
 /**
- * Sends one email to the configured recipient. Returns true when the transport accepted it.
+ * Sends one email to mail_to, plus mail_to_testing when that is set. Returns true when the transport accepted it.
  * Note: for PHP mail(), "accepted" means handed to the server's mail system, not delivered.
  *
  * @throws SignateMailConfigError when the sending settings are incomplete.
@@ -72,6 +72,13 @@ function signate_send_mail(array $config, string $subject, string $body, string 
     $to = signate_header_safe((string) $config['mail_to']);
     if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
         throw new SignateMailConfigError('mail_to is not a valid address');
+    }
+    // A mistake in the temporary testing address must never stop real enquiries from being sent.
+    $testing = signate_header_safe((string) ($config['mail_to_testing'] ?? ''));
+    if (filter_var($testing, FILTER_VALIDATE_EMAIL)) {
+        if (strcasecmp($testing, $to) !== 0) { $to .= ', ' . $testing; }
+    } elseif ($testing !== '') {
+        error_log('[signate-forms] mail_to_testing is not a valid address; sent to mail_to only');
     }
     $subject = trim($config['subject_prefix'] . ' ' . signate_header_safe($subject));
     $transport = (string) $config['mail_transport'];

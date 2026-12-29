@@ -23,6 +23,10 @@ $config = [
     // Who receives form submissions. Confirm with the client before go-live.
     'mail_to'            => $signateEnv('SIGNATE_MAIL_TO', 'signate@tataelxsi.co.in'),
 
+    // TEMPORARY TESTING RECIPIENT: when set, also receives every homepage enquiry, alongside mail_to.
+    // Empty = off. Set it on the server only (config.local.php or SIGNATE_MAIL_TO_TESTING), never here.
+    'mail_to_testing'    => $signateEnv('SIGNATE_MAIL_TO_TESTING', ''),
+
     // Sender address. MUST be an address on a domain the hosting server is allowed to send for,
     // otherwise most mail servers reject or spam the message. Left empty on purpose: the
     // handlers refuse to send until it is configured for the client's hosting.

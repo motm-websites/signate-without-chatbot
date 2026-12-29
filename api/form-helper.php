@@ -129,11 +129,14 @@ function signate_clean_line($value, int $max): string
     return function_exists('mb_substr') ? mb_substr($value, 0, $max) : substr($value, 0, $max);
 }
 
-/** Multi-line text (messages): keeps line breaks, drops other control characters and tags. */
+/**
+ * Multi-line text (messages): keeps line breaks, drops other control characters.
+ * Tags are kept as typed: the email is plain text, and strip_tags() would cut messages such as "motor <5 kW".
+ */
 function signate_clean_text($value, int $max): string
 {
     $value = is_scalar($value) ? (string) $value : '';
-    $value = str_replace(["\r\n", "\r"], "\n", strip_tags($value));
+    $value = str_replace(["\r\n", "\r"], "\n", $value);
     $value = preg_replace('/[\x00-\x08\x0B-\x1F\x7F]+/u', '', $value);
     $value = trim(preg_replace("/\n{3,}/", "\n\n", (string) $value));
     return function_exists('mb_substr') ? mb_substr($value, 0, $max) : substr($value, 0, $max);
@@ -254,7 +257,8 @@ function signate_mark_sent(array $config, string $key): void
  *   form      short name used in logs and duplicate keys ('contact', 'whitepaper', 'benchmark')
  *   rules     validation rules (see signate_validate)
  *   prepare   function (array $data): array|string  returns ['subject', 'heading', 'fields', 'reply_name', 'dedupe']
- *             or a string error message (for example an unknown resource)
+ *             or a string error message (for example an unknown resource). Optional: 'exact_subject' => true
+ *             leaves out subject_prefix; 'testing_copy' => true also sends to mail_to_testing.
  *   success   message shown to the visitor after sending
  */
 function signate_handle_form(array $spec): void
@@ -290,6 +294,9 @@ function signate_handle_form(array $spec): void
     if ($wait > 0) {
         signate_respond(429, ['ok' => false, 'error' => 'Too many submissions from your connection. Please try again in a few minutes, or ' . lcfirst(SIGNATE_FALLBACK)], ['Retry-After: ' . $wait]);
     }
+
+    if (!empty($email['exact_subject'])) { $config['subject_prefix'] = ''; }
+    if (empty($email['testing_copy'])) { $config['mail_to_testing'] = ''; }
 
     try {
         $body = signate_format_email($email['heading'], $email['fields']);

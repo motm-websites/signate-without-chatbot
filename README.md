@@ -3,7 +3,7 @@
 This package is the complete SignaTE website (A Tata Elxsi Product). It is a conventional static website:
 
 - **HTML** pages, **CSS** and plain **JavaScript**, served as normal files. There is no build step, no database, no Node.js and nothing to install.
-- **PHP** is used only to receive the website's forms and email them to your team (`api/` folder). **The home page form is temporarily not using it**: see "Current status" in section 4.
+- **PHP** is used only to receive the website's forms and email them to your team (`api/` folder).
 
 The site does not depend on any server or service run by the development team.
 
@@ -51,26 +51,27 @@ The home page has two sharing tags to fill in, marked `DEPLOY STEP` near the top
 
 ## 4. Configure email delivery
 
-### Current status: the home page form uses `mailto:`, not PHP
+### Current status: the home page form sends through PHP
 
-For now, the home page contact form does not post to PHP. When a visitor submits it, the browser checks the fields, then opens the visitor's own email application with a message to `signate@tataelxsi.co.in`, subject `SignaTE Website Enquiry`, containing their name, email, phone, company and message. **Nothing reaches the team until the visitor sends that email**, and the website keeps no copy.
+The home page contact form posts to `api/contact-handler.php`, which emails the enquiry directly. The visitor's email application does not open. The subject is `New SignaTE Website Enquiry`.
 
-- The script is `assets/js/forms/contact-form-mailto.js`. The recipient and subject are set at the top of that file; `mail_to` and the other PHP settings below do not affect it.
-- To test it, submit the form on a computer with an email application set up, and check the recipient, subject and details in the draft. If nothing opens, the form shows the address to write to.
-- All PHP files in `api/` and the original form scripts are kept unchanged, so PHP sending can be switched back on.
+**Recipients**
 
-**To switch back to PHP**, edit `index.html`:
+- **Official:** `signate@tataelxsi.co.in` (`mail_to` in `api/config.php`).
+- **Temporary testing recipient:** `mail_to_testing`, **off by default** (empty in `api/config.php`). During email-delivery testing it is turned on only on the production server, with `mail_to_testing` in `api/config.local.php` or the `SIGNATE_MAIL_TO_TESTING` environment variable. Never put the testing address in a tracked file.
 
-1. On `<form id="contact-form-home">`, set `action="/api/contact-handler.php"` and remove `enctype="text/plain"`.
-2. Replace the `contact-form-mailto.js` script tag with these two, in this order:
-   ```html
-   <script src="/assets/js/forms/form-validation.js" defer></script>
-   <script src="/assets/js/forms/contact-form.js" defer></script>
-   ```
-3. Update the note under the submit button, which describes the `mailto:` behaviour.
-4. Complete the PHP settings below and test as described in section 5.
+While the testing recipient is on, each enquiry is one email addressed to both, so each can see the other's address. After delivery to both inboxes is confirmed, remove the testing address from the server. No code change is needed. Then send one more enquiry with a different message and check that only the official inbox receives it.
 
-The rest of this section, and section 5, describe the PHP forms and apply to the home page form once it is switched back.
+**Sender (required)**
+
+Set both on the server. The form refuses to send without `mail_from`; without `mail_envelope_from`, emails may be rejected or marked as spam:
+
+- `mail_from`: the address enquiries are sent from. It must be on a domain the server is allowed to send for, according to the domain's SPF record.
+- `mail_envelope_from`: normally the same address. SPF is checked against it.
+
+Keep the real values in `api/config.local.php` or environment variables on the server, not in this repository. `config.local.php` is listed in `.gitignore`. Make sure deployments don't delete it.
+
+**To go back to the `mailto:` form** (opens the visitor's own email application), edit `index.html`: replace the `form-validation.js` and `contact-form.js` script tags with `<script src="/assets/js/forms/contact-form-mailto.js" defer></script>`, set the form's `action="mailto:signate@tataelxsi.co.in"` and `enctype="text/plain"`, and update the note under the submit button.
 
 ### PHP form handlers
 
@@ -82,7 +83,7 @@ Each form posts to a PHP handler in `api/`, which checks the data and sends one 
 | White paper request | White paper pages (not published yet) | `api/whitepaper-handler.php` |
 | Benchmark report interest | Benchmark report pages (not published yet) | `api/benchmark-handler.php` |
 
-The Book a Demo, Health Check, Pilot and ROI buttons open the home page contact form with a pre-filled message. The email subject shows which one was chosen, for example `[SignaTE Website] Book a Demo: Jane Smith (Acme Steel)`. **Reply** in your email program answers the visitor directly.
+The Book a Demo, Health Check, Pilot and ROI buttons open the home page contact form with a pre-filled message. The email's "Enquiry type" line shows which one was chosen. **Reply** in your email program answers the visitor directly.
 
 ### Settings
 
@@ -91,15 +92,16 @@ Create `api/config.local.php` on the server by copying `api/config.local.example
 | Setting | Required | Default | Purpose |
 |---|---|---|---|
 | `mail_to` | Yes (confirm) | `signate@tataelxsi.co.in` | Who receives form submissions |
+| `mail_to_testing` | No (temporary) | *(empty: off)* | Second address that also receives home page enquiries during testing. Set it on the server only |
 | `mail_from` | **Yes** | *(empty: forms refuse to send until set)* | Sender address. Must be on a domain your server is allowed to send for, e.g. `no-reply@your-domain.com` |
 | `mail_from_name` | No | `SignaTE Website` | Sender display name |
-| `mail_envelope_from` | Host-dependent | *(empty)* | Envelope sender passed to `mail()` as `-f`. Some hosts require it to equal `mail_from` |
+| `mail_envelope_from` | Host-dependent | *(empty)* | Envelope sender passed to `mail()` as `-f`. SPF is checked against it, so on a self-managed server set it to the same address as `mail_from` |
 | `storage_dir` | No | system temp folder | Writable folder for rate-limit markers. Best outside the web root |
 | `trust_proxy` | Behind a proxy/CDN | `false` | Take the visitor IP from `X-Forwarded-For` (needed for correct rate limiting behind Cloudflare or a load balancer) |
 | `allowed_origins` | Rarely | *(empty)* | Extra site addresses allowed to post to the forms (the site's own address is always allowed) |
 | `rate_limit_max` / `rate_limit_window` | No | `5` / `600` s | Submissions allowed per visitor IP per window |
 
-Instead of `config.local.php`, the same settings can be set as environment variables in the hosting control panel, Apache `SetEnv` or PHP-FPM `env[...]`: `SIGNATE_MAIL_TO`, `SIGNATE_MAIL_FROM`, `SIGNATE_MAIL_FROM_NAME`, `SIGNATE_MAIL_ENVELOPE_FROM`, `SIGNATE_STORAGE_DIR`, `SIGNATE_TRUST_PROXY`, `SIGNATE_ALLOWED_ORIGINS`, `SIGNATE_RATE_LIMIT_MAX`, `SIGNATE_RATE_LIMIT_WINDOW`. `config.local.php` wins if both are set.
+Instead of `config.local.php`, the same settings can be set as environment variables in the hosting control panel, Apache `SetEnv` or PHP-FPM `env[...]`: `SIGNATE_MAIL_TO`, `SIGNATE_MAIL_TO_TESTING`, `SIGNATE_MAIL_FROM`, `SIGNATE_MAIL_FROM_NAME`, `SIGNATE_MAIL_ENVELOPE_FROM`, `SIGNATE_STORAGE_DIR`, `SIGNATE_TRUST_PROXY`, `SIGNATE_ALLOWED_ORIGINS`, `SIGNATE_RATE_LIMIT_MAX`, `SIGNATE_RATE_LIMIT_WINDOW`. `config.local.php` wins if both are set.
 
 `config.local.php` is blocked from web access by `api/.htaccess` and by a check inside the file. Keep it on the server only and never publish it.
 
@@ -123,7 +125,7 @@ The website sends with PHP `mail()`, which hands each message to the mail system
    - `/?msg=I'd like to book a Free Motor Health Check.#contact` (Free Motor Health Check)
    - `/?msg=I'd like to discuss a 90-Day Pilot.#contact` (90-Day Pilot)
    - `/?msg=I'd like an ROI assessment.#contact` (ROI Assessment)
-3. For each, check that the email arrives at `mail_to`, is not in spam, shows the right enquiry type in the subject, and that **Reply** goes to the visitor's address.
+3. For each, check that the email arrives at `mail_to`, is not in spam, shows the right "Enquiry type", and that **Reply** goes to the visitor's address.
 4. Check that errors are handled: submit with an invalid email address (the form shows a message and nothing is sent), and send 6 different messages within 10 minutes (the 6th is refused with "Too many submissions"; an identical message sent twice is accepted but emailed only once).
 
 What a visitor sees:

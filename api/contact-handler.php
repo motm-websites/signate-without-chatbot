@@ -43,9 +43,10 @@ signate_handle_form([
     'prepare' => function (array $d) {
         $type = isset(SIGNATE_ENQUIRY_TYPES[$d['enquiry_type']]) ? $d['enquiry_type'] : signate_infer_enquiry_type($d['message']);
         $label = SIGNATE_ENQUIRY_TYPES[$type];
-        $who = $d['name'] . ($d['company'] !== '' ? ' (' . $d['company'] . ')' : '');
         return [
-            'subject'    => "$label: $who",
+            'subject'       => 'New SignaTE Website Enquiry',
+            'exact_subject' => true, // no subject_prefix
+            'testing_copy'  => true, // also send to mail_to_testing (api/config.php)
             'heading'    => "New website enquiry: $label",
             'fields'     => [
                 'Enquiry type' => $label,
