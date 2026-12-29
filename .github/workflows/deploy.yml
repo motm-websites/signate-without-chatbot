@@ -1,0 +1,84 @@
+name: Check and deploy signate.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button on the Actions page
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-signate
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: No private files
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env|config\.local\.php)$|\.(pem|key)$'; then
+            echo "::error::A private file is in the repo"; exit 1
+          fi
+
+      - name: PHP files are valid
+        run: find api -name '*.php' -print0 | xargs -0 -r -n1 php -l
+
+      - name: Chatbot code and settings are valid
+        working-directory: chatbot
+        env:
+          ALLOWED_ORIGINS: https://signate.io
+        run: |
+          for f in api/*.js lib/*.js indexer/*.js widget/widget.js; do node --check "$f"; done
+          for f in answers router prompt pointer normalize checks judgement-filter; do node "lib/$f.js"; done
+          node api/cache.js
+          node -e "console.log(require('./lib/config').loadConfig().answers.length + ' answers are valid')"
+
+      - name: Chatbot can read the website pages
+        working-directory: chatbot
+        run: node indexer/chunk.js
+
+      - name: Links in chatbot answers exist
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          links = sorted(set(re.findall(r'"(/(?!/)[^"\s]*)"', open('chatbot/config/answers.json', encoding='utf-8').read())))
+          bad = []
+          for link in links:
+              path, _, anchor = link.partition('#')
+              path = path.split('?')[0]
+              file = '.' + path + ('index.html' if path.endswith('/') else '')
+              if not os.path.isfile(file):
+                  bad.append(link + ' (page missing)')
+              elif anchor and not re.search('id=["\']' + re.escape(anchor) + '["\']', open(file, encoding='utf-8').read()):
+                  bad.append(link + ' (section missing)')
+          print(len(links), 'links checked,', len(bad), 'missing', *bad, sep='\n')
+          sys.exit(1 if bad or not links else 0)
+          PY
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Deploy on the server
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::Add the secrets DEPLOY_SSH_KEY and DEPLOY_KNOWN_HOSTS first"; exit 1
+          fi
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=10 \
+              signate-deploy@148.230.120.230 "$GITHUB_SHA"
