@@ -5,7 +5,7 @@ if (!defined('SIGNATE_API')) {
 }
 
 return [
-    'mail_to'            => 'giteshs.motm@gmail.com',
+    'mail_to'            => 'signate@tataelxsi.co.in',
     'mail_from'          => 'no-reply@signate.io',
     'mail_from_name'     => 'SignaTE Website',
     'mail_envelope_from' => 'no-reply@signate.io',
