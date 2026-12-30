@@ -1,4 +1,5 @@
-# Local application configuration
+# Local application configuration (no longer used; must never be committed)
+/api/config.local.php
 
 # Environment files
 .env

@@ -16,7 +16,10 @@ The site does not depend on any server or service run by the development team.
 | `assets/css/`, `assets/js/` | Styles and scripts (menus, ROI calculators, forms) |
 | `assets/*.webp`, `assets/signate-logo.png` | Images and logo |
 | `assets/pdfs/` | Tata Elxsi Privacy Policy and Cookie Policy |
-| `api/` | PHP form handlers and their settings |
+| `api/` | PHP form handlers and their settings (`config.php`) |
+| `chatbot/` | The site assistant: its own service and widget; see `chatbot/README.md` |
+| `.github/workflows/` | Automatic checks and deployment |
+| `docs/DEPENDENCIES.md` | Everything the site needs from the server and other services |
 | `.htaccess` | Apache/LiteSpeed settings: security headers and blocked files |
 
 ## 1. Hosting requirements
@@ -30,12 +33,16 @@ The site does not depend on any server or service run by the development team.
 | Location | The site must be served from the **root of a domain or subdomain**, for example `https://signate.io/` or `https://www.example.com/`. It does not work from a subfolder such as `https://example.com/signate/`, because pages link to `/assets/...` and `/api/...` |
 | Directory URLs | `/industries/` must serve `/industries/index.html` (the default on almost every server) |
 
-## 2. Upload the files
+## 2. Deploy changes
 
-1. Download the package (on GitHub: **Code → Download ZIP**) and unzip it.
-2. Upload **everything inside the unzipped folder** to the domain's web root (often `public_html/`, `htdocs/` or `www/`), keeping the folder structure. `index.html` must sit directly in the web root.
-3. Make sure the hidden `.htaccess` files are uploaded too (one in the web root, one in `api/`). Some FTP programs hide files starting with a dot.
-4. Open the domain in a browser and check the home page, a blog article and the menu.
+GitHub `main` is the source of truth. Don't edit website files on the server: the next deployment may overwrite them.
+
+1. Make and test the change locally.
+2. Commit and push to `main`. **Every push deploys to the live site.**
+3. GitHub Actions runs `.github/workflows/deploy.yml`: it checks the files, then tells the server which commit to deploy. If a check fails, nothing is deployed.
+4. Check the result on the repository's **Actions** page, then check the live site.
+
+To set up a new server, see `docs/DEPENDENCIES.md`.
 
 ## 3. Domain
 
@@ -47,7 +54,7 @@ The blog pages and the resources listings tell search engines their address is `
 - `resources/blogs/index.html`
 - the three `index.html` files inside `resources/blogs/`
 
-The home page has two sharing tags to fill in, marked `DEPLOY STEP` near the top of `index.html`: `og:url` (your home page address) and `og:image` (the full address of a 1200 × 630 image).
+The other pages (canonical tags), the home page sharing tags, `sitemap.xml`, `robots.txt` and the sender address in `api/config.php` also use `signate.io`.
 
 ## 4. Configure email delivery
 
@@ -58,18 +65,18 @@ The home page contact form posts to `api/contact-handler.php`, which emails the 
 **Recipients**
 
 - **Official:** `signate@tataelxsi.co.in` (`mail_to` in `api/config.php`).
-- **Temporary testing recipient:** `mail_to_testing`, **off by default** (empty in `api/config.php`). During email-delivery testing turn it on with `mail_to_testing` in `api/config.local.php` (committed, so the address is visible in the repository) or the `SIGNATE_MAIL_TO_TESTING` environment variable on the server.
+- **Temporary testing recipient:** `mail_to_testing`, **off by default** (empty in `api/config.php`). To test delivery, set the `SIGNATE_MAIL_TO_TESTING` environment variable on the server. Never put a testing address in a tracked file.
 
-While the testing recipient is on, each enquiry is one email addressed to both, so each can see the other's address. After delivery to both inboxes is confirmed, remove the testing address from wherever you set it. Then send one more enquiry with a different message and check that only the official inbox receives it.
+While the testing recipient is on, each enquiry is one email addressed to both, so each can see the other's address. After delivery to both inboxes is confirmed, remove the environment variable. Then send one more enquiry with a different message and check that only the official inbox receives it.
 
-**Sender (required)**
+**Sender**
 
-Set both. The form refuses to send without `mail_from`; without `mail_envelope_from`, emails may be rejected or marked as spam:
+Both are `no-reply@signate.io`. The form refuses to send without `mail_from`; without `mail_envelope_from`, emails may be rejected or marked as spam:
 
 - `mail_from`: the address enquiries are sent from. It must be on a domain the server is allowed to send for, according to the domain's SPF record.
 - `mail_envelope_from`: normally the same address. SPF is checked against it.
 
-Keep the real values in `api/config.local.php`, which is committed to this repository, or in environment variables on the server. Never put a password, key or token in `config.local.php`.
+There is no separate settings file on the server. An `api/config.local.php` left over from an earlier version is ignored.
 
 **To go back to the `mailto:` form** (opens the visitor's own email application), edit `index.html`: replace the `form-validation.js` and `contact-form.js` script tags with `<script src="/assets/js/forms/contact-form-mailto.js" defer></script>`, set the form's `action="mailto:signate@tataelxsi.co.in"` and `enctype="text/plain"`, and update the note under the submit button.
 
@@ -87,23 +94,23 @@ The Book a Demo, Health Check, Pilot and ROI buttons open the home page contact 
 
 ### Settings
 
-Edit the values in `api/config.local.php` (`api/config.local.example.php` shows the available settings), then commit the change:
+Edit the values in `api/config.php`, then commit the change:
 
 | Setting | Required | Default | Purpose |
 |---|---|---|---|
-| `mail_to` | Yes (confirm) | `signate@tataelxsi.co.in` | Who receives form submissions |
+| `mail_to` | Yes | `signate@tataelxsi.co.in` | Who receives form submissions |
 | `mail_to_testing` | No (temporary) | *(empty: off)* | Second address that also receives home page enquiries during testing |
-| `mail_from` | **Yes** | *(empty: forms refuse to send until set)* | Sender address. Must be on a domain your server is allowed to send for, e.g. `no-reply@your-domain.com` |
+| `mail_from` | **Yes** | `no-reply@signate.io` | Sender address. Must be on a domain your server is allowed to send for, e.g. `no-reply@your-domain.com` |
 | `mail_from_name` | No | `SignaTE Website` | Sender display name |
-| `mail_envelope_from` | Host-dependent | *(empty)* | Envelope sender passed to `mail()` as `-f`. SPF is checked against it, so on a self-managed server set it to the same address as `mail_from` |
+| `mail_envelope_from` | Host-dependent | `no-reply@signate.io` | Envelope sender passed to `mail()` as `-f`. SPF is checked against it, so on a self-managed server set it to the same address as `mail_from` |
 | `storage_dir` | No | system temp folder | Writable folder for rate-limit markers. Best outside the web root |
 | `trust_proxy` | Behind a proxy/CDN | `false` | Take the visitor IP from `X-Forwarded-For` (needed for correct rate limiting behind Cloudflare or a load balancer) |
 | `allowed_origins` | Rarely | *(empty)* | Extra site addresses allowed to post to the forms (the site's own address is always allowed) |
 | `rate_limit_max` / `rate_limit_window` | No | `5` / `600` s | Submissions allowed per visitor IP per window |
 
-Instead of `config.local.php`, the same settings can be set as environment variables in the hosting control panel, Apache `SetEnv` or PHP-FPM `env[...]`: `SIGNATE_MAIL_TO`, `SIGNATE_MAIL_TO_TESTING`, `SIGNATE_MAIL_FROM`, `SIGNATE_MAIL_FROM_NAME`, `SIGNATE_MAIL_ENVELOPE_FROM`, `SIGNATE_STORAGE_DIR`, `SIGNATE_TRUST_PROXY`, `SIGNATE_ALLOWED_ORIGINS`, `SIGNATE_RATE_LIMIT_MAX`, `SIGNATE_RATE_LIMIT_WINDOW`. `config.local.php` wins if both are set.
+Any of these can be replaced on the server with an environment variable, in the hosting control panel, Apache `SetEnv` or PHP-FPM `env[...]`: `SIGNATE_MAIL_TO`, `SIGNATE_MAIL_TO_TESTING`, `SIGNATE_MAIL_FROM`, `SIGNATE_MAIL_FROM_NAME`, `SIGNATE_MAIL_ENVELOPE_FROM`, `SIGNATE_STORAGE_DIR`, `SIGNATE_TRUST_PROXY`, `SIGNATE_ALLOWED_ORIGINS`, `SIGNATE_RATE_LIMIT_MAX`, `SIGNATE_RATE_LIMIT_WINDOW`. An environment variable wins over `config.php`, so remove it when it is no longer needed.
 
-`config.local.php` is blocked from web access by `api/.htaccess` and by a check inside the file. It is committed to this repository, so it must never hold a password, key or token.
+`config.php` is committed to this repository, so it must never hold a password, key or token.
 
 ### Mail server and credentials
 
@@ -139,7 +146,7 @@ What a visitor sees:
 
 Spam protection: a hidden honeypot field, a minimum fill time of 2 seconds, a per-IP rate limit, a guard against identical resubmissions within 10 minutes, and a check that the post came from this website. Detected spam gets a normal-looking reply and no email is sent.
 
-To test without sending email, set `SIGNATE_MAIL_TRANSPORT=log` (or `'mail_transport' => 'log'` in `config.local.php`): each email is written to the file in `mail_log_file` instead. Remove the setting afterwards.
+To test without sending email, set `SIGNATE_MAIL_TRANSPORT=log` on a test server: each email is written to the file in `mail_log_file` instead. Remove the setting afterwards.
 
 ### Troubleshooting
 
@@ -208,7 +215,6 @@ Copy the full report-only policy from the root `.htaccess` if you want it too. A
 - [ ] `mail_to`: the inbox that receives enquiries (currently `signate@tataelxsi.co.in`)
 - [ ] `mail_from`: a sender address on your domain, with SPF (and ideally DKIM) set up
 - [ ] Whether the site sits behind a proxy or CDN (then `trust_proxy`)
-- [ ] The home page `og:url` and `og:image` values (section 3)
 
 ## 10. External services
 
