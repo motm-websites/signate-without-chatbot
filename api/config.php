@@ -19,7 +19,7 @@ $signateEnv = function ($name, $default) {
 
 return [
     // Who receives form submissions.
-    'mail_to'            => $signateEnv('SIGNATE_MAIL_TO', 'signate@motmtech.com'),
+    'mail_to'            => $signateEnv('SIGNATE_MAIL_TO', 'signate@tataelxsi.co.in'),
 
     // TEMPORARY TESTING RECIPIENT: when set, also receives every homepage enquiry, alongside mail_to.
     // Empty = off. Turn it on with the SIGNATE_MAIL_TO_TESTING environment variable, not here.
