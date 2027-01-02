@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="https://signate.io/" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Electric motor current signature analysis guide</title>
+<meta name="description" content="Electric motor current signature analysis guide: learn how to measure current, interpret fault indicators, and understand diagnostic limitations." />
+<link rel="canonical" href="https://signate.io/pseo-pages/electric-motor-current-signature-analysis-guide.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Electric motor current signature analysis guide","description":"Electric motor current signature analysis guide: learn how to measure current, interpret fault indicators, and understand diagnostic limitations.","datePublished":"2027-01-02T08:06:37.621Z","author":{"@type":"Organization","name":"SignaTE"},"publisher":{"@type":"Organization","name":"SignaTE"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can MCSA be used on motors with variable-frequency drives?","acceptedAnswer":{"@type":"Answer","text":"Yes, motor current signature analysis (MCSA) can be used on motors with variable-frequency drives. Changing frequencies, switching effects, and operating conditions can complicate comparisons, so measurement equipment and analysis methods must suit the drive and its operating regime."}},{"@type":"Question","name":"How often should motor current signatures be reviewed?","acceptedAnswer":{"@type":"Answer","text":"Review motor current signatures at a frequency suited to the motor's criticality, operating variability, available monitoring, and maintenance plan. Critical motors or those with variable operating conditions may need closer review, while continuous monitoring can help flag changes between scheduled assessments."}},{"@type":"Question","name":"Does SignaTE require sensors mounted on the motor?","acceptedAnswer":{"@type":"Answer","text":"No. SignaTE uses CT clamps at the motor control panel and says sensors mounted on the motor body are not required. Electrical access and installation should be handled by qualified personnel."}}]}</script>
+<link rel="icon" href="https://signate.io/assets/favicon.ico" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap" />
+<link rel="stylesheet" href="/pseo-pages/_shell/0e25ebc78777bdbc.css" />
+<style>
+  /* Only the generated-content region is styled here — the site's own
+     linked stylesheet(s) above already style the captured header/footer,
+     and this must never override that (no :root/body-level rules here,
+     unlike the fallback template below). */
+  /* FIX (H1 hidden behind the destination site's own header): the captured
+     headerHtml/navHtml above is rendered as a real sibling element directly
+     before this <main>, and on a real site that header is very often
+     position:fixed/sticky in the SITE'S OWN linked stylesheet — confirmed
+     the exact same failure mode renderPage.js already had to fix for
+     internally-hosted pages (see that file's buildContainerStyle(), which
+     uses this same 7rem value for this same reason). The previous 3rem here
+     was never enough clearance for a real fixed header, so the H1 rendered
+     partly or fully underneath it. readSite/websiteSnapshot don't measure a
+     captured header's actual rendered height (no reliable way to do that
+     from markup alone), so — matching renderPage.js's own already-proven
+     fix — this uses a fixed, generous value in the same 7rem range rather
+     than a detected one; on a site whose header is normal-flow (not fixed),
+     this just reads as extra breathing room, not a bug. */
+  .pseo-generated-content { max-width: 760px; margin: 0 auto; padding: 7rem 1.5rem 4rem; font-size: 1.125rem; line-height: 1.75; font-family: "Open Sans", system-ui, sans-serif; background-color: rgb(255, 255, 255); color: rgb(13, 17, 23); }
+  .pseo-generated-content .pseo-hero { border-left: 3px solid rgb(221, 88, 2); padding-left: 1rem; margin-bottom: 2.5rem; }
+  /* font-weight is explicit on every heading rule below, not left to the
+     browser default — confirmed on a real live page that the destination
+     site's OWN linked stylesheet (Tailwind's Preflight base layer) sets
+     h1-h6 { font-weight: inherit }, which silently strips the default bold
+     weight from every heading in this content region. A class-qualified
+     selector here already wins on specificity over that bare-tag Preflight
+     rule, so declaring the weight explicitly is enough — no !important
+     needed. */
+  .pseo-generated-content .pseo-hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; margin: 0 0 1rem; font-family: "Open Sans", system-ui, sans-serif; }
+  /* Paragraph spacing — confirmed missing on a real live page (quickicp.com):
+     the destination site's own stylesheet zeroes paragraph margin entirely
+     (p{margin:0;padding:0}, part of the same Tailwind reset that strips
+     heading bold-weight), so generated paragraphs ran together with no
+     visible gap between them at all. This is the one rule that was missing
+     from this fix the first time — headings/tables were covered, plain <p>
+     spacing wasn't. */
+  .pseo-generated-content p { margin: 0 0 0.85rem; }
+  /* List spacing — confirmed missing entirely (no rule at all previously):
+     the same destination-site reset that zeroes paragraph margin typically
+     also strips list margin/padding, so a generated <ul>/<ol> ran together
+     with no indent and no gap from surrounding paragraphs. */
+  .pseo-generated-content ul,
+  .pseo-generated-content ol { margin: 0 0 0.85rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; }
+  .pseo-generated-content .pseo-section { margin: 2.5rem 0; }
+  .pseo-generated-content .pseo-section h2 { font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid color-mix(in srgb, currentColor 18%, transparent); padding-bottom: 0.4rem; }
+  .pseo-generated-content .pseo-section h3 { font-size: 1.2rem; font-weight: 700; }
+  .pseo-generated-content .pseo-faq { margin-top: 3rem; }
+  .pseo-generated-content .pseo-references { margin-top: 3rem; }
+  /* FAQ + CTA heading font-weight — confirmed missing on a real live page:
+     the earlier heading fix only covered .pseo-section h2/h3, not these two
+     other headings (same "Frequently Asked Questions"/CTA headline text,
+     just living under a different class), so both were still silently
+     stripped of bold weight by the same Preflight h1-h6{font-weight:inherit}
+     reset described above. */
+  .pseo-generated-content .pseo-faq h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .faq-item { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 0.75rem; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
+  .pseo-generated-content .faq-item summary { cursor: pointer; font-weight: 600; }
+  .pseo-generated-content .faq-answer { margin-top: 0.6rem; }
+  .pseo-generated-content .pseo-cta { margin-top: 3rem; padding: 2rem; border-radius: 1rem; background: rgba(221, 88, 2, 0.08); text-align: center; }
+  .pseo-generated-content .pseo-cta h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .pseo-cta-button { display: inline-block; margin-top: 1rem; padding: 0.7rem 1.6rem; border-radius: 999px; background: rgb(221, 88, 2); color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
+  .pseo-generated-content .pseo-cta-button:hover { opacity: 0.9; }
+  .pseo-generated-content .pseo-resource-cta { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .pseo-generated-content .pseo-resource-cta p { margin: 0; }
+  .pseo-generated-content .pseo-resource-cta-button { display: inline-block; padding: 0.3rem 0.85rem; margin: 0 0.15rem; border-radius: 999px; border: 1.5px solid rgb(221, 88, 2); color: rgb(221, 88, 2); font-weight: 600; font-size: 0.9em; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .pseo-generated-content .pseo-resource-cta-button:hover { background-color: rgb(221, 88, 2); color: #fff; }
+  /* Table CSS — confirmed missing entirely before this change. The
+     destination site's own stylesheet (Tailwind Preflight) sets a bare
+     table { border-collapse: collapse } with no visible border/padding of
+     its own, so an AI-written <table> (already correct, semantic
+     <thead>/<tbody>/<th>/<td> markup — contentWriter.js needs no change)
+     rendered completely bare without these rules. */
+  .pseo-generated-content table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+  .pseo-generated-content th,
+  .pseo-generated-content td { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: color-mix(in srgb, currentColor 5%, transparent); font-weight: 700; }
+  /* Form-control reset — confirmed via real computed styles on a live page
+     (a contentWriter.js-generated illustrative calculator uses plain
+     semantic <form>/<fieldset>/<legend>/<input> markup, with no class of its
+     own for either this stylesheet or the destination site's own CSS to
+     target). Neither layer styles these tags at all, so they were rendering
+     with the raw browser default — confirmed on a real page: <fieldset>
+     computed to 'border: 2px groove rgb(240, 240, 240)' (no background —
+     the "light-gray panel" is this default groove border's own two-tone
+     bevel, not a fill color), reading as an unintended boxed panel with no
+     visual relationship to the destination site's own design. 'min-width: 0'
+     isn't decorative — it neutralizes <fieldset>'s own default
+     'min-width: min-content', a well-known browser layout quirk (can cause
+     overflow in a constrained container) unrelated to appearance.
+     'font: inherit' on the form-control tags is the same minimal,
+     non-opinionated normalize every common CSS reset (including the
+     destination site's own Tailwind Preflight) already applies elsewhere —
+     it only stops a control from rendering in the OS-default UI font
+     instead of matching the surrounding generated prose; no new visual
+     language is added anywhere in this block. */
+  .pseo-generated-content fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pseo-generated-content legend { padding: 0; }
+  .pseo-generated-content input,
+  .pseo-generated-content select,
+  .pseo-generated-content textarea,
+  .pseo-generated-content button { font: inherit; }
+
+  .pseo-generated-content section:not(.pseo-cta) { padding: 0; background: transparent; }
+  .pseo-generated-content .pseo-section { margin: 0; }
+  .pseo-generated-content p { margin: 0 0 1.25rem; max-width: none; color: rgb(13, 17, 23); }
+  .pseo-generated-content ul, .pseo-generated-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; color: rgb(13, 17, 23); }
+  .pseo-generated-content li::marker { color: rgb(221, 88, 2); }
+  .pseo-generated-content h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.25; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-family: "Open Sans", system-ui, sans-serif; color: rgb(13, 17, 23); }
+  .pseo-generated-content h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.35; margin: 2.25rem 0 0.75rem; font-family: "Open Sans", system-ui, sans-serif; color: rgb(13, 17, 23); }
+  .pseo-generated-content h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 1.75rem 0 0.5rem; color: rgb(13, 17, 23); }
+  .pseo-generated-content .pseo-faq h2, .pseo-generated-content .pseo-references h2, .pseo-generated-content .pseo-data-sources h2 { margin-top: 3rem; }
+  .pseo-generated-content .pseo-cta h2 { margin-top: 0; padding-bottom: 0; border-bottom: none; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button) { color: #1d4ed8; text-decoration: underline; text-underline-offset: 2px; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button):hover { opacity: 0.85; }
+  .pseo-generated-content th, .pseo-generated-content td { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; }
+  .pseo-generated-content table p { margin: 0; }
+  @media (max-width: 640px) { .pseo-generated-content table { display: block; overflow-x: auto; } }
+  .pseo-generated-content .pseo-references ul { list-style: none; padding-left: 0; margin: 0; }
+  .pseo-generated-content .pseo-references a { font-weight: 500; }
+
+  .pseo-generated-content:has(.pseo-layout) { max-width: 1200px; }
+.pseo-generated-content .pseo-layout-shell{container-type:inline-size;width:100%}
+.pseo-generated-content .pseo-layout{display:grid;gap:2.5rem;align-items:start;max-width:1180px;margin:0 auto}
+.pseo-generated-content .pseo-layout--left{grid-template-columns:240px minmax(0,1fr)}
+.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr) 240px}
+.pseo-generated-content .pseo-layout--right > .pseo-aside{order:2}
+.pseo-generated-content .pseo-main{min-width:0}
+.pseo-generated-content .pseo-aside{position:sticky;top:6rem;display:flex;flex-direction:column;gap:1rem;max-height:calc(100vh - 7.5rem);overflow:auto}
+.pseo-generated-content .pseo-toc-nav{flex:0 1 auto;min-height:0;overflow:auto;border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:10px;padding:1rem 1.1rem;background:transparent;color:inherit}
+.pseo-generated-content .pseo-toc-title{margin:0 0 .6rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:inherit;opacity:.7}
+.pseo-generated-content .pseo-toc-nav ol{margin:0;padding-left:1.1rem;list-style:decimal}
+.pseo-generated-content .pseo-toc-nav li{margin:.35rem 0;font-size:.9rem;line-height:1.4}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a{color:inherit;text-decoration:none}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a:hover{color:rgb(221, 88, 2);text-decoration:underline}
+.pseo-generated-content .pseo-aside-cta{flex:none}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button{display:block;padding:.85rem 1rem;border-radius:10px;background:rgb(221, 88, 2);color:#fff;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button:hover{filter:brightness(1.08);text-decoration:none}
+.pseo-generated-content .pseo-cta-card,.pseo-generated-content .pseo-cta-interactive{border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:10px;padding:1.1rem 1.2rem;background:color-mix(in srgb, currentColor 5%, transparent);color:inherit}
+.pseo-generated-content .pseo-cta-interactive{margin-top:3rem;padding:2rem}
+.pseo-generated-content .pseo-cta-card-title{margin:0 0 .5rem;font-weight:700;font-size:1.05rem;line-height:1.35}
+.pseo-generated-content .pseo-cta-card-body p{margin:0 0 .6rem;font-size:.92rem;line-height:1.55}
+.pseo-generated-content a.pseo-cta-card-button.pseo-cta-card-button{display:inline-block;margin-top:.75rem;padding:.65rem 1.25rem;border-radius:9999px;background:rgb(221, 88, 2);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.pseo-generated-content .pseo-cta-question{margin:.9rem 0}
+.pseo-generated-content .pseo-cta-q{margin:0 0 .45rem;font-weight:600;font-size:.95rem}
+.pseo-generated-content .pseo-cta-choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.pseo-generated-content .pseo-cta-choices.pseo-cta-choices a{display:inline-block;padding:.35rem .8rem;border:1.5px solid rgb(221, 88, 2);border-radius:9999px;color:rgb(221, 88, 2);font-size:.85rem;font-weight:600;text-decoration:none}
+.pseo-generated-content h2[id],.pseo-generated-content h3[id],.pseo-generated-content h4[id]{scroll-margin-top:6rem}
+@container (max-width: 860px){.pseo-generated-content .pseo-layout,.pseo-generated-content .pseo-layout--left,.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr)}.pseo-generated-content .pseo-layout--right > .pseo-aside{order:0}.pseo-generated-content .pseo-aside{position:static;max-height:none}.pseo-generated-content .pseo-aside-cta{display:none}.pseo-generated-content .pseo-toc-nav{overflow:visible}}
+a.pseo-floating-cta.pseo-floating-cta{position:fixed !important;left:1.25rem !important;right:auto !important;bottom:1.25rem !important;top:auto !important;z-index:2147483000 !important;display:inline-block !important;max-width:calc(100vw - 2.5rem);padding:.85rem 1.4rem;border-radius:9999px;background:rgb(221, 88, 2);color:#fff;font-weight:700;font-size:.95rem;line-height:1.3;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem !important}
+@media (max-width: 640px){a.pseo-floating-cta.pseo-floating-cta,a.pseo-floating-cta.pseo-floating-cta--right{left:1rem !important;right:1rem !important;text-align:center}}
+
+</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    #nav.scrolled {
+      box-shadow: 0 2px 24px rgba(0,0,0,0.10);
+    }
+    #nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: calc(var(--container-max, 1240px) + 2 * var(--gutter, 2rem));
+      margin: 0 auto;
+      padding: 0 var(--gutter, 2rem);
+      height: 64px;
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brand-fg, #000000);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-logo [data-lpb-logo] {
+      display: block;
+    }
+    /* logo file has ~20% built-in padding, so 58px shows the mark at a readable size in the 64px bar */
+    #nav .nav-logo img {
+      height: 58px;
+      width: auto;
+      display: block;
+      margin-left: -0.6rem;
+    }
+    #nav .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex: 1;
+      justify-content: center;
+    }
+    #nav .nav-desktop > a,
+    #nav .nav-group-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem 0.85rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+      opacity: 0.75;
+    }
+    #nav .nav-desktop > a:hover,
+    #nav .nav-desktop > a.nav-active,
+    #nav .nav-group-toggle:hover,
+    #nav .nav-group-toggle.nav-active,
+    #nav .nav-group.open .nav-group-toggle {
+      color: var(--brand-accent, #dd5802);
+      opacity: 1;
+      background: rgba(221,88,2,0.07);
+    }
+    #nav .nav-group-toggle svg {
+      transition: transform 0.2s ease;
+    }
+    #nav .nav-group:hover .nav-group-toggle svg,
+    #nav .nav-group.open .nav-group-toggle svg {
+      transform: rotate(180deg);
+    }
+    #nav .nav-group {
+      position: relative;
+    }
+    #nav .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 250px;
+      padding: 0.5rem;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(1,31,66,0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    #nav .nav-group:hover .nav-dropdown,
+    #nav .nav-group.open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav .nav-dropdown a {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      padding: 0.6rem 0.75rem;
+      border-radius: 4px;
+      opacity: 0.8;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav .nav-dropdown a:hover,
+    #nav .nav-dropdown a.nav-active {
+      color: var(--brand-accent, #dd5802);
+      background: rgba(221,88,2,0.07);
+      opacity: 1;
+    }
+    #nav .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    #nav .nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-accent, #dd5802);
+      color: #ffffff;
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    #nav .nav-cta a:hover {
+      background: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+      transform: translateY(-1px);
+    }
+    #nav .nav-cta a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-cta a.nav-cta-secondary:hover {
+      background: var(--brand-accent-2, #011f42);
+      color: #ffffff;
+    }
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #000000);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav .nav-mobile-panel {
+      display: none;
+      flex-direction: column;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid rgba(0,0,0,0.08);
+      max-height: 0;
+      overflow: hidden;
+      overflow-y: auto;
+      transition: max-height 0.35s ease;
+    }
+    #nav.nav-open .nav-mobile-panel {
+      max-height: 85vh;
+    }
+    #nav .nav-m-group {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    #nav .nav-m-group summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem var(--gutter, 2rem);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-m-group summary::-webkit-details-marker { display: none; }
+    #nav .nav-m-group summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--brand-accent, #dd5802);
+    }
+    #nav .nav-m-group[open] summary::after { content: '\2212'; }
+    #nav .nav-m-group[open] summary { color: var(--brand-accent, #dd5802); }
+    #nav .nav-mobile-panel .nav-m-group a { padding-left: calc(var(--gutter, 2rem) + 0.75rem); }
+    #nav .nav-mobile-panel a {
+      display: block;
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      padding: 0.7rem var(--gutter, 2rem);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: color 0.2s ease, background 0.2s ease;
+      opacity: 0.8;
+    }
+    #nav .nav-mobile-panel a:hover,
+    #nav .nav-mobile-panel a.nav-active {
+      color: var(--brand-accent, #dd5802);
+      background: rgba(221,88,2,0.05);
+      opacity: 1;
+    }
+    #nav .nav-mobile-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.25rem var(--gutter, 2rem) 1.5rem;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a {
+      display: flex;
+      justify-content: center;
+      background: var(--brand-accent, #dd5802);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
+      border-radius: 4px;
+      opacity: 1;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+    }
+
+    @media (max-width: 1100px) {
+      #nav .nav-desktop {
+        display: none;
+      }
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+      #nav .nav-mobile-panel {
+        display: flex;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="SignaTE home">
+      <img src="/assets/signate-logo.png" alt="SignaTE logo">
+    </a>
+
+    <div class="nav-desktop" role="navigation" aria-label="Main navigation">
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle nav-active" aria-expanded="false" aria-controls="nav-dd-platform">Platform <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+        <div class="nav-dropdown" id="nav-dd-platform">
+          <a href="/platform/" class="nav-active">Platform Overview</a>
+          <a href="/platform/#how-it-works">How It Works</a>
+          <a href="/platform/#fault-detection">Fault Detection</a>
+          <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+          <a href="/platform/#pilot-programme">90-Day Pilot</a>
+          <a href="/platform/#who-its-for">Who It's For</a>
+          <a href="/platform/#standards">Standards &amp; References</a>
+          <a href="/#hardware">Hardware</a>
+          <a href="/#contact">Contact</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-industries">Industries <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+        <div class="nav-dropdown" id="nav-dd-industries">
+          <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+          <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+          <a href="/industries/power-energy/">Power &amp; Energy</a>
+          <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+          <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+          <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+          <a href="/industries/">All Industries</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-roi">ROI Calculator <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+        <div class="nav-dropdown" id="nav-dd-roi">
+          <a href="/roi-calculator/oil-gas/">Oil &amp; Gas ROI Calculator</a>
+          <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI Calculator</a>
+          <a href="/roi-calculator/power-energy/">Power &amp; Energy ROI Calculator</a>
+          <a href="/roi-calculator/chemicals/">Chemicals &amp; Petrochemicals ROI Calculator</a>
+          <a href="/roi-calculator/cement-mining/">Cement &amp; Mining ROI Calculator</a>
+          <a href="/roi-calculator/water-wastewater/">Water &amp; Wastewater ROI Calculator</a>
+          <a href="/roi-calculator/">All ROI Calculators</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-resources">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+        <div class="nav-dropdown" id="nav-dd-resources">
+          <a href="/resources/blogs/">Blogs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-cta">
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
+      <a href="/#free-health-check">Book a Free Motor Health Check</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" role="navigation" aria-label="Mobile navigation">
+    <details class="nav-m-group">
+      <summary>Platform</summary>
+      <a href="/platform/" class="nav-active">Platform Overview</a>
+      <a href="/platform/#how-it-works">How It Works</a>
+      <a href="/platform/#fault-detection">Fault Detection</a>
+      <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+      <a href="/platform/#pilot-programme">90-Day Pilot</a>
+      <a href="/platform/#who-its-for">Who It's For</a>
+      <a href="/platform/#standards">Standards &amp; References</a>
+          <a href="/#hardware">Hardware</a>
+      <a href="/#contact">Contact</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Industries</summary>
+      <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+      <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+      <a href="/industries/power-energy/">Power &amp; Energy</a>
+      <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+      <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+      <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+      <a href="/industries/">All Industries</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>ROI Calculator</summary>
+      <a href="/roi-calculator/oil-gas/">Oil &amp; Gas ROI Calculator</a>
+      <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI Calculator</a>
+      <a href="/roi-calculator/power-energy/">Power &amp; Energy ROI Calculator</a>
+      <a href="/roi-calculator/chemicals/">Chemicals &amp; Petrochemicals ROI Calculator</a>
+      <a href="/roi-calculator/cement-mining/">Cement &amp; Mining ROI Calculator</a>
+      <a href="/roi-calculator/water-wastewater/">Water &amp; Wastewater ROI Calculator</a>
+      <a href="/roi-calculator/">All ROI Calculators</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Resources</summary>
+      <a href="/resources/blogs/">Blogs</a>
+    </details>
+    <div class="nav-mobile-ctas">
+      <a href="/#free-health-check">Book a Free Motor Health Check</a>
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
+    </div>
+  </div>
+
+  
+</nav>
+<main class="pseo-generated-content prose">
+  <div class="pseo-hero">
+    <h1>Electric motor current signature analysis guide</h1>
+  </div>
+  <div class="pseo-layout-shell"><div class="pseo-layout pseo-layout--left"><aside class="pseo-aside"><nav class="pseo-toc-nav" aria-label="On this page"><p class="pseo-toc-title">On this page</p><ol><li><a href="/pseo-pages/electric-motor-current-signature-analysis-guide.html#what-is-electric-motor-current-signature-analysis">What is electric motor current signature analysis?</a></li><li><a href="/pseo-pages/electric-motor-current-signature-analysis-guide.html#how-does-mcsa-work">How does MCSA work?</a></li><li><a href="/pseo-pages/electric-motor-current-signature-analysis-guide.html#what-equipment-is-needed-and-how-should-measurements-be-taken">What equipment is needed, and how should measurements be taken?</a></li><li><a href="/pseo-pages/electric-motor-current-signature-analysis-guide.html#which-faults-can-current-signatures-indicate">Which faults can current signatures indicate?</a></li><li><a href="/pseo-pages/electric-motor-current-signature-analysis-guide.html#how-should-you-interpret-a-current-spectrum">How should you interpret a current spectrum?</a></li><li><a href="/pseo-pages/electric-motor-current-signature-analysis-guide.html#what-are-the-limitations-and-what-should-teams-do-next">What are the limitations, and what should teams do next?</a></li></ol></nav><div class="pseo-aside-cta"><a class="pseo-aside-cta-button" href="/#contact">Want clearer insight into motor health?</a></div></aside><div class="pseo-main"><section class="pseo-section">
+<h2 id="what-is-electric-motor-current-signature-analysis">What is electric motor current signature analysis?</h2>
+<p>This Electric motor current signature analysis guide explains how <a href="/resources/blogs/motor-current-signature-analysis/">motor current signature analysis</a> (MCSA) examines a motor's electrical current for patterns that may indicate problems in the motor or its driven equipment.</p>
+<p>MCSA supports motor fault diagnosis by helping maintenance teams identify changes that warrant investigation and make informed maintenance decisions. A current signature alone does not confirm a fault: operating conditions and other evidence should be considered before deciding what action to take.</p>
+</section>
+<section class="pseo-section">
+<h2 id="how-does-mcsa-work">How does MCSA work?</h2>
+<p>Motor current signature analysis starts with current measurements taken while the motor operates. The signal can reflect changes associated with the motor, power supply, load, and potentially the driven equipment.</p>
+
+<p>Analysis converts the signal into a motor current spectrum, which plots signal amplitude against frequency. Analysts compare peaks and sidebands with operating conditions and a suitable baseline. Sidebands are components near a principal frequency; their presence alone does not confirm a fault, because their significance depends on the operating context.</p>
+
+<p><strong>Hypothetical example:</strong> A new sideband appears near the supply-frequency component. The change prompts investigation alongside the motor's baseline and operating conditions, rather than confirming a diagnosis.</p>
+
+<p>Electrical Signature Analysis is a related, broader term for assessing electrical signals to understand equipment condition. Measurements vary between systems. Learn more about <a href="/pseo-pages/electrical-signature-analysis-motor-monitoring.html">how Electrical Signature Analysis monitors motors</a>.</p>
+</section>
+<section class="pseo-section">
+<h2 id="what-equipment-is-needed-and-how-should-measurements-be-taken">What equipment is needed, and how should measurements be taken?</h2>
+<p>Equipment typically includes a suitable current sensor or current transformer (CT), a compatible acquisition and analysis system, and access to motor and operating information. Requirements depend on the motor, drive configuration, and signatures being investigated. The <a href="/platform/">SignaTE Motor Intelligence Platform</a> is a panel-based monitoring option.</p>
+
+<ol>
+ <li><strong>Identify the motor and conditions.</strong> Record its identity, supply or drive frequency, load, and operating state.</li>
+ <li><strong>Plan the measurement.</strong> Have qualified personnel select a safe measurement point and install suitable sensors. Follow site electrical safety procedures and applicable standards; a shutdown may be necessary.</li>
+ <li><strong>Capture a baseline.</strong> Record current under representative operating conditions. Choose sensor range, sampling, recording duration, and frequency resolution appropriate to the signatures under investigation.</li>
+ <li><strong>Compare later measurements.</strong> Use comparable operating conditions when reviewing the motor current spectrum against the baseline.</li>
+ <li><strong>Investigate meaningful changes.</strong> Consider operating changes and other maintenance evidence before drawing conclusions about a fault.</li>
+</ol>
+
+<p>A baseline record can list the motor identity, supply or drive frequency, load, operating state, and measurement date. Keeping this context with each recording makes later comparisons more useful.</p>
+</section>
+<section class="pseo-section">
+<h2 id="which-faults-can-current-signatures-indicate">Which faults can current signatures indicate?</h2>
+<p>Motor fault diagnosis uses current signatures as evidence of potential problems, not as confirmed diagnoses. Peer-reviewed motor-diagnostics literature describes these indicators and their limitations across electrical and mechanical fault classes.</p>
+
+<table>
+ <thead>
+ <tr>
+ <th>Potential fault</th>
+ <th>Possible current-signature indicator</th>
+ <th>Important caveat</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Broken rotor bars or rotor asymmetry</td>
+ <td>Slip-related sidebands around the supply component in an appropriately operating induction motor.</td>
+ <td>Load variation and other effects can complicate interpretation.</td>
+ </tr>
+ <tr>
+ <td>Bearing degradation</td>
+ <td>Modulation or frequency components associated with bearing dynamics.</td>
+ <td>Detectability varies; vibration or other evidence may be needed.</td>
+ </tr>
+ <tr>
+ <td>Winding or stator faults</td>
+ <td>Changes in current balance or spectral components.</td>
+ <td>Supply imbalance and drive behavior can produce overlapping symptoms.</td>
+ </tr>
+ <tr>
+ <td>Driven-equipment or load problem</td>
+ <td>Load-related modulation in the motor current spectrum.</td>
+ <td>The spectrum may not isolate the mechanical cause.</td>
+ </tr>
+ </tbody>
+</table>
+
+<p>Interpret a signature alongside operating conditions, baseline trends and other maintenance evidence. A change in the spectrum can justify further investigation, but it should not be treated as proof of a specific fault on its own.</p>
+</section>
+<section class="pseo-section">
+<h2 id="how-should-you-interpret-a-current-spectrum">How should you interpret a current spectrum?</h2>
+<p>Interpreting a motor current spectrum starts with context, not a fault label. Identify the main supply or drive-related component, then inspect relevant sidebands and other components against an appropriate baseline for that motor.</p>
+
+<p>Compare measurements taken at similar load, speed, operating state, and drive settings wherever possible. Look for patterns that persist or change over time rather than relying on a single snapshot.</p>
+
+<p>For example, a sideband may appear stronger in a reading taken under a different load condition. Repeat the comparison under matched conditions and check whether the change persists before escalating it as a potential fault.</p>
+
+<p>Variable-frequency drives, supply imbalance, transients, sensor placement, and load changes can all alter the spectrum or mimic fault indicators. A change in a signature is a reason to investigate, not proof of a particular cause.</p>
+
+<p>Corroborate the observation with suitable maintenance records, vibration or temperature measurements, electrical tests, or inspection before assigning a cause. Understanding the <a href="/resources/blogs/traditional-motor-maintenance-methods/">limitations of traditional motor maintenance methods</a> can help teams use current analysis alongside other evidence.</p>
+</section>
+<section class="pseo-section">
+<h2 id="what-are-the-limitations-and-what-should-teams-do-next">What are the limitations, and what should teams do next?</h2>
+<p>Motor current signature analysis sensitivity and fault discrimination depend on the motor, installation, operating conditions, data quality, and analysis method. A current signature is an indication to investigate, not a universal or definitive diagnosis.</p>
+
+<p>Start with critical motors, establish baselines that represent their normal operating conditions, and document when findings should trigger follow-up. Combine electrical evidence with other condition-monitoring information to support maintenance decisions.</p>
+
+<p><a href="/">SignaTE motor intelligence</a> provides panel-based predictive motor monitoring using Electrical Signature Analysis of current signals. Its platform uses per-motor baselines, health scores, and alerts to help teams track motor health, although these features do not prove a specific diagnosis.</p>
+
+<p>Contact SignaTE to request a motor health assessment.</p>
+</section>
+
+    <section class="pseo-faq">
+      <h2>Frequently Asked Questions</h2>
+      
+      <details class="faq-item">
+        <summary><strong>Can MCSA be used on motors with variable-frequency drives?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Yes, motor current signature analysis (MCSA) can be used on motors with variable-frequency drives. Changing frequencies, switching effects, and operating conditions can complicate comparisons, so measurement equipment and analysis methods must suit the drive and its operating regime.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>How often should motor current signatures be reviewed?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Review motor current signatures at a frequency suited to the motor's criticality, operating variability, available monitoring, and maintenance plan. Critical motors or those with variable operating conditions may need closer review, while continuous monitoring can help flag changes between scheduled assessments.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>Does SignaTE require sensors mounted on the motor?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">No. SignaTE uses CT clamps at the motor control panel and says sensors mounted on the motor body are not required. Electrical access and installation should be handled by qualified personnel.</p></div>
+      </details>
+    </section>
+
+    <section class="pseo-section">
+      <h2>Conclusion</h2>
+      <p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Motor current signature analysis helps maintenance teams identify potential motor faults by examining patterns in electrical current, giving them evidence to plan maintenance before failures cause unplanned downtime. SignaTE supports this approach with panel-based Electrical Signature Analysis and AI, providing motor health insights, fault alerts, and degradation trends without requiring sensors mounted on the motor body.</p>
+    </section>
+    <section class="pseo-related-pages">
+      <h2>Related pages</h2>
+      <ul style="margin:0;padding-left:1.25rem;">
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/electrical-signature-analysis-motor-monitoring.html">How Does ESA Monitor Industrial Motors?</a></li>
+      </ul>
+    </section>
+
+    <section class="pseo-cta">
+      <h2>Request a motor health assessment</h2>
+      <p>Explore how SignaTE can monitor motor current from the control panel and provide health insights for your maintenance team.</p>
+      <a class="pseo-cta-button" href="/#contact">Learn more</a>
+    </section></div></div></div>
+  
+  
+  
+  
+  
+</main>
+<script>document.querySelectorAll('.pseo-toc-nav a[href*="#"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',location.pathname+location.search+h.slice(h.indexOf('#')));});</script>
+<footer id="footer">
+  <style>
+    #footer {
+      position: relative;
+      background: #ffffff;
+      color: var(--text-secondary, #4a5568);
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      padding: clamp(3.5rem, 2.5rem + 3vw, 4.5rem) var(--gutter, 2rem) var(--space-4, 2rem);
+      border-top: 1px solid rgba(1,31,66,0.08);
+    }
+    /* brand accent line across the top of the footer */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #dd5802) 0%, var(--brand-accent, #dd5802) 30%, var(--brand-accent-2, #011f42) 100%);
+    }
+    #footer .footer-inner {
+      max-width: var(--container-max, 1240px);
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(1,31,66,0.1);
+    }
+    #footer .footer-logo {
+      display: inline-block;
+      margin: -0.5rem 0 0.75rem -0.6rem;
+    }
+    #footer .footer-logo img {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+    #footer .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #4a5568);
+      margin: 0;
+      max-width: 300px;
+    }
+    #footer .footer-brand .footer-contact-block {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(1,31,66,0.08);
+      max-width: 300px;
+    }
+    #footer .footer-brand .footer-contact-block a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-brand .footer-contact-block a svg {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgba(221,88,2,0.1);
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-brand .footer-contact-block a:hover {
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-col h4 {
+      font-family: var(--font-display, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #011f42);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      position: relative;
+    }
+    #footer .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      height: 2px;
+      background: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    #footer .footer-col ul li a {
+      font-size: 0.875rem;
+      color: var(--text-secondary, #4a5568);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    #footer .footer-col ul li a:hover {
+      color: var(--brand-accent, #dd5802);
+      padding-left: 4px;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.75rem;
+    }
+    #footer .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--text-muted, #718096);
+      margin: 0;
+      line-height: 1.6;
+    }
+    #footer .footer-bottom .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+    #footer .footer-bottom .footer-legal a,
+    #footer .footer-bottom .footer-legal button {
+      font: inherit;
+      font-size: 0.8rem;
+      color: var(--text-secondary, #4a5568);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    #footer .footer-bottom .footer-legal a:hover,
+    #footer .footer-bottom .footer-legal button:hover {
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-bottom .footer-legal span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
+    }
+
+    @media (max-width: 1100px) and (min-width: 901px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 900px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 2rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 540px) {
+      #footer .footer-bottom .footer-legal {
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+      }
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="SignaTE home">
+          <img src="/assets/signate-logo.png" alt="SignaTE logo" loading="lazy">
+        </a>
+        <p>AI-powered signal intelligence for industrial machines. Detect faults before failure. Cut downtime. Extend asset life.</p>
+        <div class="footer-contact-block">
+          <a href="mailto:signate@tataelxsi.co.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>signate@tataelxsi.co.in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/platform/">Overview</a></li>
+          <li><a href="/platform/#how-it-works">How It Works</a></li>
+          <li><a href="/platform/#fault-detection">Fault Detection</a></li>
+          <li><a href="/platform/#platform-capabilities">Capabilities</a></li>
+          <li><a href="/platform/#why-signate">Why SignaTE</a></li>
+          <li><a href="/platform/#problem">The Problem</a></li>
+          <li><a href="/platform/#who-its-for">Who It's For</a></li>
+          <li><a href="/platform/#standards">Standards &amp; References</a></li>
+          <li><a href="/#hardware">Hardware</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="/industries/oil-gas/">Oil &amp; Gas</a></li>
+          <li><a href="/industries/steel-metals/">Steel &amp; Metals</a></li>
+          <li><a href="/industries/power-energy/">Power &amp; Energy</a></li>
+          <li><a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a></li>
+          <li><a href="/industries/cement-mining/">Cement &amp; Mining</a></li>
+          <li><a href="/industries/water-wastewater/">Water &amp; Wastewater</a></li>
+          <li><a href="/industries/">All Industries</a></li>
+          <li><a href="/roi-calculator/">ROI Calculators</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/resources/blogs/">Blogs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="/#free-health-check">Book a Free Motor Health Check</a></li>
+          <li><a href="/platform/#pilot-programme">90-Day Pilot</a></li>
+          <li><a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact">Request a Demo</a></li>
+          <li><a href="/#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 SignaTE. All rights reserved. A product of Tata Elxsi Limited.</p>
+      <div class="footer-legal">
+        <a href="/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="/assets/pdfs/Tata-Elxsi-Cookie-Policy.pdf" target="_blank" rel="noopener noreferrer">Cookie Policy</a>
+        <button type="button" data-cookie-settings="">Cookie Settings</button>
+        <span>Products &amp; Engineering, Tata Elxsi</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
